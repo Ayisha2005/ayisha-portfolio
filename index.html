@@ -66,26 +66,30 @@
   <!-- html2pdf.js CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
-<body class="bg-[#080c14] text-slate-100 antialiased selection:bg-indigo-500 selection:text-white transition-colors duration-200 relative overflow-x-hidden font-sans">
+<body class="bg-[#05070f] text-slate-100 antialiased selection:bg-indigo-500 selection:text-white transition-colors duration-200 relative overflow-x-hidden font-sans">
+
+  <!-- Static Hi-Fi Gradient Mesh & Subtle Grid (Zero Scroll Lag) -->
+  <div class="hifi-bg" aria-hidden="true"></div>
+  <div class="hifi-grid" aria-hidden="true"></div>
 
   <!-- Scroll Progress Bar -->
-  <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-400 z-50 transition-all duration-150 w-0"></div>
+  <div id="scroll-progress" class="fixed top-0 left-0 z-50 transition-all duration-150 w-0"></div>
 
   <!-- MAIN WRAPPER -->
   <div class="relative z-10 flex flex-col min-h-screen">
 
     <!-- STICKY HEADER -->
     <header class="sticky top-4 z-40 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-      <nav class="glass-panel rounded-full px-5 sm:px-7 py-3.5 flex items-center justify-between border border-white/10 shadow-md bg-slate-900/90 relative z-40">
+      <nav class="nav-shell rounded-full px-5 sm:px-7 py-3 flex items-center justify-between relative z-40">
         
         <a href="#hero" class="flex items-center gap-3 group">
-          <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-indigo-500 via-cyan-400 to-emerald-400 p-[2px] transition-transform duration-200 group-hover:scale-105">
-            <div class="w-full h-full bg-slate-950 rounded-full flex items-center justify-center font-display font-bold text-white text-base">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-indigo-500 via-violet-500 to-cyan-400 p-[2px] transition-transform duration-200 group-hover:scale-105 shadow-md shadow-indigo-500/20">
+            <div class="w-full h-full bg-slate-950 rounded-full flex items-center justify-center font-display font-bold text-slate-100 keep-light text-base">
               AP
             </div>
           </div>
           <div class="flex flex-col">
-            <span class="font-display font-bold text-slate-100 text-sm sm:text-base tracking-tight group-hover:text-indigo-400 transition-colors">
+            <span class="brand-title font-display font-bold text-sm sm:text-base tracking-tight group-hover:text-indigo-400 transition-colors">
               Ayisha Parveen A
             </span>
             <span class="text-[10px] text-slate-400 font-mono hidden sm:block">Aspiring Software Developer</span>
@@ -93,7 +97,7 @@
         </a>
 
         <!-- Desktop Navigation Bar -->
-        <div class="hidden md:flex items-center gap-1 xl:gap-2 text-xs font-medium text-slate-300">
+        <div class="hidden md:flex items-center gap-1 xl:gap-1.5 text-xs font-medium text-slate-300">
           <a href="#hero" class="nav-link px-3.5 py-2 rounded-full hover:text-white hover:bg-white/10 transition-colors" data-section="hero">Home</a>
           <a href="#about" class="nav-link px-3.5 py-2 rounded-full hover:text-white hover:bg-white/10 transition-colors" data-section="about">About</a>
           <a href="#skills" class="nav-link px-3.5 py-2 rounded-full hover:text-white hover:bg-white/10 transition-colors" data-section="skills">Skills</a>
@@ -103,59 +107,59 @@
           <a href="#contact" class="nav-link px-3.5 py-2 rounded-full hover:text-white hover:bg-white/10 transition-colors" data-section="contact">Contact</a>
         </div>
 
-        <div class="flex items-center gap-3">
-          <button id="theme-toggle" aria-label="Toggle Theme" class="p-2.5 rounded-full text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-colors">
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <button id="theme-toggle" aria-label="Toggle Theme" class="p-2.5 rounded-full text-slate-300 hover:text-white bg-gradient-to-br from-white/10 to-white/5 border border-indigo-400/25 hover:border-cyan-400/50 transition-colors">
             <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-300"></i>
-            <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-indigo-400"></i>
+            <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-indigo-600"></i>
           </button>
 
           <!-- Shared PDF Download Button -->
-          <a href="Ayisha_Parveen_A_Resume.pdf" download="Ayisha_Parveen_A_Resume.pdf" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold rounded-full bg-indigo-600 hover:bg-indigo-700 text-white shadow-md transition-all hover:scale-105 active:scale-95">
+          <a href="Ayisha_Parveen_A_Resume.pdf" download="Ayisha_Parveen_A_Resume.pdf" class="btn-gradient-primary hidden sm:inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold rounded-full active:scale-95">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
             <span>Resume PDF</span>
           </a>
 
           <!-- Mobile Hamburger Menu Button -->
-          <button id="mobile-menu-btn" onclick="toggleMobileMenu(event)" aria-label="Toggle Mobile Navigation Menu" class="md:hidden p-2.5 rounded-full text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-all active:scale-95 focus:outline-none">
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu(event)" aria-label="Toggle Mobile Navigation Menu" class="md:hidden p-2.5 rounded-full text-slate-300 hover:text-white bg-gradient-to-br from-white/10 to-white/5 border border-indigo-400/25 transition-all active:scale-95 focus:outline-none">
             <i data-lucide="menu" class="w-5 h-5 block" id="mobile-menu-icon-open"></i>
             <i data-lucide="x" class="w-5 h-5 hidden" id="mobile-menu-icon-close"></i>
           </button>
         </div>
       </nav>
 
-      <!-- Mobile Navigation Drawer Overlay -->
-      <div id="mobile-menu" class="hidden md:hidden absolute left-4 right-4 top-20 z-50 p-6 glass-panel rounded-3xl border border-white/15 bg-slate-900/95 shadow-2xl transition-all duration-200 transform -translate-y-4 opacity-0 pointer-events-auto">
-        <div class="flex flex-col space-y-3 text-sm font-semibold">
-          <a href="#hero" onclick="closeMobileMenu()" class="mobile-nav-link py-3 px-4 rounded-2xl hover:bg-white/10 hover:text-cyan-300 text-slate-200 transition-colors flex items-center justify-between">
+      <!-- Mobile Navigation Drawer Overlay (Solid Opaque Gradient Surface) -->
+      <div id="mobile-menu" class="hidden md:hidden absolute left-4 right-4 top-20 z-50 p-6 rounded-3xl transform -translate-y-4 opacity-0 pointer-events-auto">
+        <div class="flex flex-col space-y-2 text-sm font-semibold">
+          <a href="#hero" onclick="closeMobileMenu()" class="mobile-nav-link py-3 px-4 rounded-2xl hover:bg-gradient-to-r hover:from-indigo-500/20 hover:to-cyan-500/15 hover:text-cyan-300 text-slate-200 transition-colors flex items-center justify-between">
             <span>Home</span>
             <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
           </a>
-          <a href="#about" onclick="closeMobileMenu()" class="mobile-nav-link py-3 px-4 rounded-2xl hover:bg-white/10 hover:text-cyan-300 text-slate-200 transition-colors flex items-center justify-between">
+          <a href="#about" onclick="closeMobileMenu()" class="mobile-nav-link py-3 px-4 rounded-2xl hover:bg-gradient-to-r hover:from-indigo-500/20 hover:to-cyan-500/15 hover:text-cyan-300 text-slate-200 transition-colors flex items-center justify-between">
             <span>About</span>
             <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
           </a>
-          <a href="#skills" onclick="closeMobileMenu()" class="mobile-nav-link py-3 px-4 rounded-2xl hover:bg-white/10 hover:text-cyan-300 text-slate-200 transition-colors flex items-center justify-between">
+          <a href="#skills" onclick="closeMobileMenu()" class="mobile-nav-link py-3 px-4 rounded-2xl hover:bg-gradient-to-r hover:from-indigo-500/20 hover:to-cyan-500/15 hover:text-cyan-300 text-slate-200 transition-colors flex items-center justify-between">
             <span>Skills</span>
             <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
           </a>
-          <a href="#education" onclick="closeMobileMenu()" class="mobile-nav-link py-3 px-4 rounded-2xl hover:bg-white/10 hover:text-cyan-300 text-slate-200 transition-colors flex items-center justify-between">
+          <a href="#education" onclick="closeMobileMenu()" class="mobile-nav-link py-3 px-4 rounded-2xl hover:bg-gradient-to-r hover:from-indigo-500/20 hover:to-cyan-500/15 hover:text-cyan-300 text-slate-200 transition-colors flex items-center justify-between">
             <span>Education</span>
             <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
           </a>
-          <a href="#projects" onclick="closeMobileMenu()" class="mobile-nav-link py-3 px-4 rounded-2xl hover:bg-white/10 hover:text-cyan-300 text-slate-200 transition-colors flex items-center justify-between">
+          <a href="#projects" onclick="closeMobileMenu()" class="mobile-nav-link py-3 px-4 rounded-2xl hover:bg-gradient-to-r hover:from-indigo-500/20 hover:to-cyan-500/15 hover:text-cyan-300 text-slate-200 transition-colors flex items-center justify-between">
             <span>Projects</span>
             <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
           </a>
-          <a href="#certifications" onclick="closeMobileMenu()" class="mobile-nav-link py-3 px-4 rounded-2xl hover:bg-white/10 hover:text-cyan-300 text-slate-200 transition-colors flex items-center justify-between">
+          <a href="#certifications" onclick="closeMobileMenu()" class="mobile-nav-link py-3 px-4 rounded-2xl hover:bg-gradient-to-r hover:from-indigo-500/20 hover:to-cyan-500/15 hover:text-cyan-300 text-slate-200 transition-colors flex items-center justify-between">
             <span>Certifications</span>
             <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
           </a>
-          <a href="#contact" onclick="closeMobileMenu()" class="mobile-nav-link py-3 px-4 rounded-2xl hover:bg-white/10 hover:text-cyan-300 text-slate-200 transition-colors flex items-center justify-between">
+          <a href="#contact" onclick="closeMobileMenu()" class="mobile-nav-link py-3 px-4 rounded-2xl hover:bg-gradient-to-r hover:from-indigo-500/20 hover:to-cyan-500/15 hover:text-cyan-300 text-slate-200 transition-colors flex items-center justify-between">
             <span>Contact</span>
             <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
           </a>
-          <div class="pt-3 border-t border-white/10">
-            <a href="Ayisha_Parveen_A_Resume.pdf" download="Ayisha_Parveen_A_Resume.pdf" onclick="closeMobileMenu()" class="w-full py-3 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md">
+          <div class="pt-3 border-t border-slate-500/25">
+            <a href="Ayisha_Parveen_A_Resume.pdf" download="Ayisha_Parveen_A_Resume.pdf" onclick="closeMobileMenu()" class="btn-gradient-primary w-full py-3.5 px-4 rounded-2xl font-bold text-xs flex items-center justify-center gap-2">
               <i data-lucide="download" class="w-4 h-4"></i>
               <span>Download Resume PDF</span>
             </a>
@@ -168,43 +172,43 @@
     <main class="flex-grow">
 
       <!-- HERO SECTION -->
-      <section id="hero" class="relative min-h-[94vh] flex items-center justify-center py-16 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
+      <section id="hero" class="relative min-h-[92vh] flex items-center justify-center py-16 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
           <div class="lg:col-span-7 flex flex-col items-start space-y-8 text-left z-10 fade-in-element">
             
-            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-panel border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 text-xs font-semibold tracking-wide shadow-md">
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-emerald-400/35 bg-gradient-to-r from-emerald-500/15 via-cyan-500/10 to-indigo-500/15 text-emerald-300 text-xs font-semibold tracking-wide shadow-sm">
               <span class="relative flex h-2.5 w-2.5">
-                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-gradient-to-tr from-emerald-400 to-cyan-300"></span>
               </span>
-              <span class="font-mono text-[11px] uppercase tracking-wider">Open to Internships & Full-Time Opportunities</span>
+              <span class="font-mono text-[11px] uppercase tracking-wider">Open to Internships &amp; Full-Time Opportunities</span>
             </div>
 
             <div class="space-y-4">
-              <h1 class="text-4xl sm:text-6xl lg:text-7xl xl:text-8xl font-extrabold font-display tracking-tight text-white leading-[1.08]">
-                Hi, I'm <span class="bg-gradient-to-r from-indigo-400 via-cyan-300 to-emerald-400 bg-clip-text text-transparent">Ayisha Parveen A</span>
+              <h1 class="text-4xl sm:text-6xl lg:text-7xl xl:text-8xl font-extrabold font-display tracking-tight text-white leading-[1.06]">
+                Hi, I'm <span class="grad-name">Ayisha Parveen A</span>
               </h1>
               <div class="h-10 sm:h-12 flex items-center">
-                <span id="typing-text" class="text-xl sm:text-2xl lg:text-3xl font-medium font-mono text-cyan-400"></span>
+                <span id="typing-text" class="text-xl sm:text-2xl lg:text-3xl font-medium font-mono bg-gradient-to-r from-cyan-400 via-indigo-400 to-emerald-400 bg-clip-text text-transparent"></span>
               </div>
             </div>
 
             <p class="text-base sm:text-xl text-slate-300 max-w-2xl font-normal leading-relaxed">
-              Final Year <strong class="text-white font-semibold">B.Tech Computer Science and Business Systems</strong> student at <strong class="text-cyan-300">Apollo Engineering College</strong> passionate about software development and clean architecture.
+              Final Year <strong class="text-white font-semibold">B.Tech Computer Science and Business Systems</strong> student at <strong class="text-cyan-400">Apollo Engineering College</strong> passionate about software development and clean architecture.
             </p>
 
             <div class="flex flex-wrap items-center gap-4 pt-2 w-full sm:w-auto">
-              <a href="#contact" class="w-full sm:w-auto px-8 py-4 text-sm font-semibold rounded-full bg-indigo-600 hover:bg-indigo-700 text-white shadow-md flex items-center justify-center gap-2 group transition-colors">
+              <a href="#contact" class="btn-gradient-primary w-full sm:w-auto px-8 py-4 text-sm font-semibold rounded-full flex items-center justify-center gap-2 group">
                 <span>Get In Touch</span>
-                <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"></i>
               </a>
 
-              <a href="#about" class="w-full sm:w-auto px-8 py-4 text-sm font-semibold rounded-full glass-panel border border-white/15 bg-white/5 hover:bg-white/10 text-slate-200 hover:text-white flex items-center justify-center gap-2 transition-colors">
+              <a href="#about" class="btn-ghost-grad w-full sm:w-auto px-8 py-4 text-sm font-semibold rounded-full flex items-center justify-center gap-2">
                 <span>Explore Profile</span>
               </a>
 
               <!-- Shared PDF Download Button in Hero -->
-              <a href="Ayisha_Parveen_A_Resume.pdf" download="Ayisha_Parveen_A_Resume.pdf" class="w-full sm:w-auto px-7 py-4 text-sm font-semibold rounded-full bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 flex items-center justify-center gap-2 transition-colors">
+              <a href="Ayisha_Parveen_A_Resume.pdf" download="Ayisha_Parveen_A_Resume.pdf" class="btn-emerald-soft w-full sm:w-auto px-7 py-4 text-sm font-semibold rounded-full flex items-center justify-center gap-2">
                 <i data-lucide="download" class="w-4 h-4"></i>
                 <span>Resume PDF</span>
               </a>
@@ -212,17 +216,17 @@
 
             <!-- OFFICIAL LINKS -->
             <div class="flex flex-col space-y-3 pt-4">
-              <span class="text-xs font-mono tracking-wider uppercase text-slate-400 font-semibold">OFFICIAL LINKS</span>
+              <span class="text-xs font-mono tracking-wider uppercase text-slate-400 font-semibold">Official Links</span>
               <div class="flex items-center gap-4">
-                <a href="https://github.com/Ayisha2005" target="_blank" rel="noopener noreferrer" aria-label="Official GitHub Profile" class="p-3.5 rounded-full glass-panel border border-white/15 bg-slate-900 text-white hover:text-indigo-300 hover:border-indigo-400 transition-colors shadow-md">
+                <a href="https://github.com/Ayisha2005" target="_blank" rel="noopener noreferrer" aria-label="Official GitHub Profile" class="grad-card grad-card-violet p-3.5 rounded-full glass-panel text-slate-200 hover:text-indigo-400">
                   <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
                 </a>
 
-                <a href="https://www.linkedin.com/in/ayisha-parveen-a-5539bb301" target="_blank" rel="noopener noreferrer" aria-label="Official LinkedIn Profile" class="p-3.5 rounded-full glass-panel border border-white/15 bg-slate-900 text-white hover:text-cyan-300 hover:border-cyan-400 transition-colors shadow-md">
+                <a href="https://www.linkedin.com/in/ayisha-parveen-a-5539bb301" target="_blank" rel="noopener noreferrer" aria-label="Official LinkedIn Profile" class="grad-card grad-card-cyan p-3.5 rounded-full glass-panel text-slate-200 hover:text-cyan-400">
                   <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
                 </a>
 
-                <a href="mailto:ayishaparveena36@gmail.com" aria-label="Official Direct Email" class="p-3.5 rounded-full glass-panel border border-white/15 bg-slate-900 text-white hover:text-emerald-300 hover:border-emerald-400 transition-colors shadow-md">
+                <a href="mailto:ayishaparveena36@gmail.com" aria-label="Official Direct Email" class="grad-card grad-card-emerald p-3.5 rounded-full glass-panel text-slate-200 hover:text-emerald-400">
                   <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L12 9.408l8.073-5.915C21.691 2.279 24 3.434 24 5.457z"/></svg>
                 </a>
               </div>
@@ -232,86 +236,107 @@
 
           <!-- Hero Profile Frame -->
           <div class="lg:col-span-5 flex justify-center lg:justify-end relative fade-in-element">
-            <div class="relative p-[3px] rounded-[32px] bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-400 shadow-lg">
-              <div class="w-80 h-[480px] sm:w-84 sm:h-[500px] rounded-[29px] p-3.5 glass-panel bg-slate-950 relative overflow-hidden">
-                <div class="w-full h-full rounded-[22px] overflow-hidden relative shadow-inner">
-                  <img src="profile.jpg" alt="Ayisha Parveen A" loading="lazy" class="w-full h-full object-cover object-center filter brightness-105">
-                  <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
-                  
-                  <div class="absolute bottom-4 left-4 right-4 p-4 rounded-2xl glass-panel border border-white/20 bg-slate-900/90 flex items-center justify-between text-xs">
-                    <div>
-                      <div class="font-bold text-white font-display text-sm">Ayisha Parveen A</div>
-                      <div class="text-[11px] text-cyan-300 font-mono">Apollo Engineering College</div>
+            <div class="relative">
+              <div class="portrait-aura" aria-hidden="true"></div>
+              <div class="portrait-frame p-[3px] rounded-[34px]">
+                <div class="w-80 h-[480px] sm:w-[340px] sm:h-[500px] rounded-[31px] p-3.5 bg-gradient-to-b from-slate-900 to-slate-950 relative overflow-hidden">
+                  <div class="w-full h-full rounded-[22px] overflow-hidden relative shadow-inner">
+                    <img src="profile.jpg" alt="Ayisha Parveen A" loading="lazy" class="w-full h-full object-cover object-center brightness-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-indigo-950/10 to-transparent"></div>
+                    
+                    <div class="absolute bottom-4 left-4 right-4 p-4 rounded-2xl border border-indigo-400/35 bg-gradient-to-r from-slate-950/90 via-slate-900/90 to-indigo-950/90 flex items-center justify-between text-xs">
+                      <div>
+                        <div class="font-bold keep-light font-display text-sm">Ayisha Parveen A</div>
+                        <div class="text-[11px] keep-cyan-light font-mono">Apollo Engineering College</div>
+                      </div>
+                      <div class="h-2.5 w-2.5 rounded-full bg-gradient-to-tr from-emerald-400 to-cyan-300"></div>
                     </div>
-                    <div class="h-2.5 w-2.5 rounded-full bg-emerald-400"></div>
                   </div>
                 </div>
               </div>
             </div>
-
           </div>
 
         </div>
       </section>
 
       <!-- ABOUT SECTION -->
-      <section id="about" class="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 relative border-t border-white/10">
+      <section id="about" class="section-divider py-24 sm:py-32 px-4 sm:px-6 lg:px-8 relative">
         <div class="max-w-7xl mx-auto w-full space-y-16">
           <div class="text-center max-w-3xl mx-auto space-y-4">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-mono tracking-wider uppercase">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-indigo-500/15 to-violet-500/15 border border-indigo-400/30 text-indigo-400 text-xs font-mono tracking-wider uppercase">
               <i data-lucide="user" class="w-3.5 h-3.5"></i> About Me
             </div>
-            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold font-display text-white tracking-tight">
-              Driven by Learning & Problem Solving
+            <h2 class="grad-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold font-display tracking-tight leading-tight">
+              Driven by Learning &amp; Problem Solving
             </h2>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             
             <div class="lg:col-span-5 flex justify-center relative">
-              <div class="relative p-[3px] rounded-3xl bg-gradient-to-tr from-indigo-500 via-cyan-400 to-emerald-400 shadow-lg">
-                <div class="w-72 h-96 sm:w-80 sm:h-[420px] rounded-[22px] overflow-hidden relative shadow-lg">
-                  <img src="profile.jpg" alt="Ayisha Parveen A Profile" loading="lazy" class="w-full h-full object-cover object-center filter brightness-105">
-                  <div class="absolute bottom-4 left-4 right-4 p-3 rounded-xl glass-panel border border-white/20 bg-slate-900/90 text-xs font-mono text-center text-cyan-300">
-                    Apollo Engineering College • CSBS
+              <div class="relative">
+                <div class="portrait-aura" aria-hidden="true"></div>
+                <div class="portrait-frame p-[3px] rounded-3xl">
+                  <div class="w-72 h-96 sm:w-80 sm:h-[420px] rounded-[21px] overflow-hidden relative bg-slate-950">
+                    <img src="profile.jpg" alt="Ayisha Parveen A Profile" loading="lazy" class="w-full h-full object-cover object-center brightness-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-4 left-4 right-4 p-3 rounded-xl border border-cyan-400/30 bg-gradient-to-r from-slate-950/90 via-slate-900/90 to-cyan-950/90 text-xs font-mono text-center keep-cyan-light">
+                      Apollo Engineering College • CSBS
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="lg:col-span-7 space-y-8">
-              <div class="glass-panel rounded-3xl p-8 sm:p-10 border border-white/10 bg-slate-900/60 space-y-5">
-                <h3 class="text-2xl font-bold font-display text-white">Professional Overview</h3>
-                <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-                  I am a passionate <strong class="text-white">Final Year B.Tech Computer Science and Business Systems student at Apollo Engineering College</strong> with a strong interest in software development, programming logic, and continuous learning.
-                </p>
-                <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-                  I enjoy learning modern technologies, solving real-world problems, and building clean, user-friendly applications.
-                </p>
-                <p class="text-cyan-400 font-semibold text-base sm:text-lg">
-                  I am currently looking for opportunities to begin my career as a Software Developer.
-                </p>
+            <div class="lg:col-span-7 space-y-6">
+              <div class="glass-panel rounded-3xl overflow-hidden">
+                <div class="accent-top-indigo"></div>
+                <div class="p-8 sm:p-10 space-y-5">
+                  <h3 class="text-2xl font-bold font-display text-white">Professional Overview</h3>
+                  <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                    I am a passionate <strong class="text-white">Final Year B.Tech Computer Science and Business Systems student at Apollo Engineering College</strong> with a strong interest in software development, programming logic, and continuous learning.
+                  </p>
+                  <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                    I enjoy learning modern technologies, solving real-world problems, and building clean, user-friendly applications.
+                  </p>
+                  <p class="font-semibold text-base sm:text-lg bg-gradient-to-r from-cyan-400 via-indigo-400 to-emerald-400 bg-clip-text text-transparent">
+                    I am currently looking for opportunities to begin my career as a Software Developer.
+                  </p>
+                </div>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="glass-panel rounded-2xl p-5 border border-white/10 bg-slate-900/60 hover:border-indigo-500/40 transition-colors">
-                  <div class="text-lg font-bold font-display text-white">Final Year Student</div>
-                  <div class="text-xs text-slate-400 font-mono mt-1">Apollo Engineering College</div>
+                <div class="glass-panel grad-card rounded-2xl overflow-hidden">
+                  <div class="accent-top-indigo"></div>
+                  <div class="p-5">
+                    <div class="text-lg font-bold font-display text-white">Final Year Student</div>
+                    <div class="text-xs text-slate-400 font-mono mt-1">Apollo Engineering College</div>
+                  </div>
                 </div>
 
-                <div class="glass-panel rounded-2xl p-5 border border-white/10 bg-slate-900/60 hover:border-cyan-500/40 transition-colors">
-                  <div class="text-lg font-bold font-display text-white">Aspiring Developer</div>
-                  <div class="text-xs text-slate-400 font-mono mt-1">Targeting Software Developer Roles</div>
+                <div class="glass-panel grad-card grad-card-cyan rounded-2xl overflow-hidden">
+                  <div class="accent-top-cyan"></div>
+                  <div class="p-5">
+                    <div class="text-lg font-bold font-display text-white">Aspiring Developer</div>
+                    <div class="text-xs text-slate-400 font-mono mt-1">Targeting Software Developer Roles</div>
+                  </div>
                 </div>
 
-                <div class="glass-panel rounded-2xl p-5 border border-white/10 bg-slate-900/60 hover:border-purple-500/40 transition-colors">
-                  <div class="text-lg font-bold font-display text-white">Continuous Learner</div>
-                  <div class="text-xs text-slate-400 font-mono mt-1">Exploring Modern Software Tech</div>
+                <div class="glass-panel grad-card grad-card-violet rounded-2xl overflow-hidden">
+                  <div class="accent-top-amber"></div>
+                  <div class="p-5">
+                    <div class="text-lg font-bold font-display text-white">Continuous Learner</div>
+                    <div class="text-xs text-slate-400 font-mono mt-1">Exploring Modern Software Tech</div>
+                  </div>
                 </div>
 
-                <div class="glass-panel rounded-2xl p-5 border border-white/10 bg-slate-900/60 hover:border-emerald-500/40 transition-colors">
-                  <div class="text-lg font-bold font-display text-white">Open to Opportunities</div>
-                  <div class="text-xs text-slate-400 font-mono mt-1">Open to Internships & Full-Time Opportunities</div>
+                <div class="glass-panel grad-card grad-card-emerald rounded-2xl overflow-hidden">
+                  <div class="accent-top-emerald"></div>
+                  <div class="p-5">
+                    <div class="text-lg font-bold font-display text-white">Open to Opportunities</div>
+                    <div class="text-xs text-slate-400 font-mono mt-1">Open to Internships &amp; Full-Time Opportunities</div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -321,46 +346,55 @@
       </section>
 
       <!-- EDUCATION SECTION -->
-      <section id="education" class="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 relative border-t border-white/10">
+      <section id="education" class="section-divider section-alt py-24 sm:py-32 px-4 sm:px-6 lg:px-8 relative">
         <div class="max-w-5xl mx-auto w-full space-y-16">
           <div class="text-center max-w-3xl mx-auto space-y-4">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono tracking-wider uppercase">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-emerald-500/15 to-cyan-500/15 border border-emerald-400/30 text-emerald-400 text-xs font-mono tracking-wider uppercase">
               Academic Journey
             </div>
-            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold font-display text-white tracking-tight">
+            <h2 class="grad-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold font-display tracking-tight leading-tight">
               Education Timeline
             </h2>
           </div>
 
-          <div class="relative pl-6 sm:pl-8 border-l-2 border-indigo-500/30 space-y-12">
-            <div class="relative group">
-              <div class="absolute -left-[31px] sm:-left-[39px] top-1 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-slate-900 border-2 border-indigo-500 flex items-center justify-center text-indigo-400">
+          <div class="timeline-spine pl-8 sm:pl-11 space-y-10">
+            <div class="relative">
+              <div class="timeline-dot-ring absolute -left-[44px] sm:-left-[60px] top-6 w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white keep-light">
                 <i data-lucide="graduation-cap" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
               </div>
-              <div class="glass-panel rounded-3xl p-7 sm:p-9 border border-white/10 bg-slate-900/60 space-y-3">
-                <span class="px-3.5 py-1 rounded-full bg-indigo-500/10 text-indigo-300 text-xs font-mono font-semibold">Final Year Student</span>
-                <h3 class="text-2xl font-bold font-display text-white">B.Tech Computer Science and Business Systems</h3>
-                <div class="text-base font-semibold text-cyan-400">Apollo Engineering College</div>
+              <div class="glass-panel grad-card rounded-3xl overflow-hidden">
+                <div class="accent-top-indigo"></div>
+                <div class="p-7 sm:p-9 space-y-3">
+                  <span class="inline-block px-3.5 py-1 rounded-full bg-gradient-to-r from-indigo-500/20 to-violet-500/20 border border-indigo-400/30 text-indigo-400 text-xs font-mono font-semibold">Final Year Student</span>
+                  <h3 class="text-2xl font-bold font-display text-white">B.Tech Computer Science and Business Systems</h3>
+                  <div class="text-base font-semibold bg-gradient-to-r from-cyan-400 to-indigo-400 bg-clip-text text-transparent">Apollo Engineering College</div>
+                </div>
               </div>
             </div>
 
-            <div class="relative group">
-              <div class="absolute -left-[31px] sm:-left-[39px] top-1 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-slate-900 border-2 border-cyan-500 flex items-center justify-center text-cyan-400">
+            <div class="relative">
+              <div class="timeline-dot-ring absolute -left-[44px] sm:-left-[60px] top-6 w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-gradient-to-tr from-cyan-600 to-blue-500 flex items-center justify-center text-white keep-light">
                 <i data-lucide="school" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
               </div>
-              <div class="glass-panel rounded-3xl p-7 sm:p-9 border border-white/10 bg-slate-900/60 space-y-3">
-                <span class="px-3.5 py-1 rounded-full bg-cyan-500/10 text-cyan-300 text-xs font-mono font-semibold">8th to 12th</span>
-                <h3 class="text-xl font-bold font-display text-white">Government Girls Higher Secondary School</h3>
+              <div class="glass-panel grad-card grad-card-cyan rounded-3xl overflow-hidden">
+                <div class="accent-top-cyan"></div>
+                <div class="p-7 sm:p-9 space-y-3">
+                  <span class="inline-block px-3.5 py-1 rounded-full bg-gradient-to-r from-cyan-500/20 to-blue-500/20 border border-cyan-400/30 text-cyan-400 text-xs font-mono font-semibold">8th to 12th</span>
+                  <h3 class="text-xl font-bold font-display text-white">Government Girls Higher Secondary School</h3>
+                </div>
               </div>
             </div>
 
-            <div class="relative group">
-              <div class="absolute -left-[31px] sm:-left-[39px] top-1 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-slate-900 border-2 border-emerald-500 flex items-center justify-center text-emerald-400">
+            <div class="relative">
+              <div class="timeline-dot-ring absolute -left-[44px] sm:-left-[60px] top-6 w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white keep-light">
                 <i data-lucide="book-open" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
               </div>
-              <div class="glass-panel rounded-3xl p-7 sm:p-9 border border-white/10 bg-slate-900/60 space-y-3">
-                <span class="px-3.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 text-xs font-mono font-semibold">LKG to 7th</span>
-                <h3 class="text-xl font-bold font-display text-white">St. Mary's Matriculation Higher Secondary School</h3>
+              <div class="glass-panel grad-card grad-card-emerald rounded-3xl overflow-hidden">
+                <div class="accent-top-emerald"></div>
+                <div class="p-7 sm:p-9 space-y-3">
+                  <span class="inline-block px-3.5 py-1 rounded-full bg-gradient-to-r from-emerald-500/20 to-teal-500/20 border border-emerald-400/30 text-emerald-400 text-xs font-mono font-semibold">LKG to 7th</span>
+                  <h3 class="text-xl font-bold font-display text-white">St. Mary's Matriculation Higher Secondary School</h3>
+                </div>
               </div>
             </div>
           </div>
@@ -368,50 +402,82 @@
       </section>
 
       <!-- SKILLS SECTION -->
-      <section id="skills" class="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 relative border-t border-white/10 bg-slate-950/40">
+      <section id="skills" class="section-divider py-24 sm:py-32 px-4 sm:px-6 lg:px-8 relative">
         <div class="max-w-7xl mx-auto w-full space-y-16">
           <div class="text-center max-w-3xl mx-auto space-y-4">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-mono tracking-wider uppercase">
-              <i data-lucide="cpu" class="w-3.5 h-3.5"></i> Skills & Competencies
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-cyan-500/15 to-indigo-500/15 border border-cyan-400/30 text-cyan-400 text-xs font-mono tracking-wider uppercase">
+              <i data-lucide="cpu" class="w-3.5 h-3.5"></i> Skills &amp; Competencies
             </div>
-            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold font-display text-white tracking-tight">
+            <h2 class="grad-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold font-display tracking-tight leading-tight">
               Technical Skillset
             </h2>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div class="glass-panel rounded-3xl p-7 border border-white/10 bg-slate-900/60 space-y-4">
-              <h3 class="text-xl font-bold font-display text-white">Programming Languages</h3>
-              <div class="space-y-3">
-                <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white/5 border border-white/5"><span class="text-sm font-semibold text-slate-100 flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-400"></span> Python</span></div>
-                <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white/5 border border-white/5"><span class="text-sm font-semibold text-slate-100 flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Java</span></div>
-                <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white/5 border border-white/5"><span class="text-sm font-semibold text-slate-100 flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span> C</span></div>
-                <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white/5 border border-white/5"><span class="text-sm font-semibold text-slate-100 flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span> C++</span></div>
+            <div class="glass-panel grad-card rounded-3xl overflow-hidden">
+              <div class="accent-top-indigo"></div>
+              <div class="p-7 space-y-5">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500/25 to-violet-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-400">
+                    <i data-lucide="code-2" class="w-5 h-5"></i>
+                  </div>
+                  <h3 class="text-lg font-bold font-display text-white">Programming</h3>
+                </div>
+                <div class="space-y-2.5">
+                  <div class="skill-pill flex items-center justify-between p-3.5 rounded-2xl"><span class="text-sm font-semibold text-slate-100 flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-blue-400 to-cyan-300"></span> Python</span></div>
+                  <div class="skill-pill flex items-center justify-between p-3.5 rounded-2xl"><span class="text-sm font-semibold text-slate-100 flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-amber-400 to-orange-400"></span> Java</span></div>
+                  <div class="skill-pill flex items-center justify-between p-3.5 rounded-2xl"><span class="text-sm font-semibold text-slate-100 flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-cyan-400 to-blue-400"></span> C</span></div>
+                  <div class="skill-pill flex items-center justify-between p-3.5 rounded-2xl"><span class="text-sm font-semibold text-slate-100 flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-purple-400 to-pink-400"></span> C++</span></div>
+                </div>
               </div>
             </div>
 
-            <div class="glass-panel rounded-3xl p-7 border border-white/10 bg-slate-900/60 space-y-4">
-              <h3 class="text-xl font-bold font-display text-white">Database</h3>
-              <div class="space-y-3">
-                <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white/5 border border-white/5"><span class="text-sm font-semibold text-slate-100 flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span> SQL</span></div>
+            <div class="glass-panel grad-card grad-card-cyan rounded-3xl overflow-hidden">
+              <div class="accent-top-cyan"></div>
+              <div class="p-7 space-y-5">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/25 to-blue-500/20 border border-cyan-400/30 flex items-center justify-center text-cyan-400">
+                    <i data-lucide="database" class="w-5 h-5"></i>
+                  </div>
+                  <h3 class="text-lg font-bold font-display text-white">Database</h3>
+                </div>
+                <div class="space-y-2.5">
+                  <div class="skill-pill flex items-center justify-between p-3.5 rounded-2xl"><span class="text-sm font-semibold text-slate-100 flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-cyan-400 to-indigo-400"></span> SQL</span></div>
+                </div>
               </div>
             </div>
 
-            <div class="glass-panel rounded-3xl p-7 border border-white/10 bg-slate-900/60 space-y-4">
-              <h3 class="text-xl font-bold font-display text-white">Tools</h3>
-              <div class="space-y-3">
-                <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white/5 border border-white/5"><span class="text-sm font-semibold text-slate-100 flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-orange-400"></span> Git</span></div>
-                <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white/5 border border-white/5"><span class="text-sm font-semibold text-slate-100 flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span> GitHub</span></div>
+            <div class="glass-panel grad-card rounded-3xl overflow-hidden">
+              <div class="accent-top-amber"></div>
+              <div class="p-7 space-y-5">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500/25 to-pink-500/20 border border-amber-400/30 flex items-center justify-center text-amber-400">
+                    <i data-lucide="wrench" class="w-5 h-5"></i>
+                  </div>
+                  <h3 class="text-lg font-bold font-display text-white">Tools</h3>
+                </div>
+                <div class="space-y-2.5">
+                  <div class="skill-pill flex items-center justify-between p-3.5 rounded-2xl"><span class="text-sm font-semibold text-slate-100 flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-orange-400 to-amber-300"></span> Git</span></div>
+                  <div class="skill-pill flex items-center justify-between p-3.5 rounded-2xl"><span class="text-sm font-semibold text-slate-100 flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-purple-400 to-indigo-400"></span> GitHub</span></div>
+                </div>
               </div>
             </div>
 
-            <div class="glass-panel rounded-3xl p-7 border border-white/10 bg-slate-900/60 space-y-4">
-              <h3 class="text-xl font-bold font-display text-white">Soft Skills</h3>
-              <div class="space-y-2.5">
-                <div class="p-3 rounded-2xl bg-white/5 border border-white/5 text-xs text-slate-200 font-medium">Typewriting</div>
-                <div class="p-3 rounded-2xl bg-white/5 border border-white/5 text-xs text-slate-200 font-medium">Problem Solving</div>
-                <div class="p-3 rounded-2xl bg-white/5 border border-white/5 text-xs text-slate-200 font-medium">Communication</div>
-                <div class="p-3 rounded-2xl bg-white/5 border border-white/5 text-xs text-slate-200 font-medium">Team Collaboration</div>
+            <div class="glass-panel grad-card grad-card-emerald rounded-3xl overflow-hidden">
+              <div class="accent-top-emerald"></div>
+              <div class="p-7 space-y-5">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500/25 to-teal-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                  </div>
+                  <h3 class="text-lg font-bold font-display text-white">Soft Skills</h3>
+                </div>
+                <div class="space-y-2.5">
+                  <div class="skill-pill p-3 rounded-2xl text-xs text-slate-200 font-medium">Typewriting</div>
+                  <div class="skill-pill p-3 rounded-2xl text-xs text-slate-200 font-medium">Problem Solving</div>
+                  <div class="skill-pill p-3 rounded-2xl text-xs text-slate-200 font-medium">Communication</div>
+                  <div class="skill-pill p-3 rounded-2xl text-xs text-slate-200 font-medium">Team Collaboration</div>
+                </div>
               </div>
             </div>
           </div>
@@ -419,13 +485,13 @@
       </section>
 
       <!-- PROJECTS SECTION -->
-      <section id="projects" class="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 relative border-t border-white/10 bg-slate-950/60">
+      <section id="projects" class="section-divider section-alt py-24 sm:py-32 px-4 sm:px-6 lg:px-8 relative">
         <div class="max-w-6xl mx-auto w-full space-y-16">
           <div class="text-center max-w-3xl mx-auto space-y-4">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-mono tracking-wider uppercase">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500/15 via-pink-500/10 to-indigo-500/15 border border-amber-400/30 text-amber-400 text-xs font-mono tracking-wider uppercase">
               <i data-lucide="folder-git-2" class="w-3.5 h-3.5"></i> Projects Showcase
             </div>
-            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold font-display text-white tracking-tight">
+            <h2 class="grad-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold font-display tracking-tight leading-tight">
               Featured Projects
             </h2>
             <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
@@ -436,24 +502,25 @@
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
             <!-- Project 1: K.M Borewells & K.M Enterprises -->
-            <article class="glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-cyan-500/40 bg-slate-900/70 shadow-md transition-colors flex flex-col">
-              <div class="h-44 bg-gradient-to-br from-slate-900 via-blue-950 to-cyan-950 border-b border-white/10 p-6 flex flex-col justify-between relative">
+            <article class="glass-panel grad-card grad-card-cyan rounded-3xl overflow-hidden flex flex-col">
+              <div class="accent-top-cyan"></div>
+              <div class="h-44 banner-grid bg-gradient-to-br from-[#091229] via-[#0c244e] to-[#0a3c52] border-b border-cyan-400/20 p-6 flex flex-col justify-between relative">
                 <div class="flex items-center justify-between gap-3">
-                  <span class="px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-[11px] font-mono uppercase tracking-wider">
+                  <span class="px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/35 keep-cyan-light text-[11px] font-mono uppercase tracking-wider">
                     Business Web App
                   </span>
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-mono">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/35 keep-emerald-light text-[11px] font-mono">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                     Live
                   </span>
                 </div>
                 <div class="flex items-center gap-4">
-                  <div class="w-12 h-12 rounded-2xl bg-cyan-500/20 border border-cyan-400/30 flex items-center justify-center text-cyan-300 flex-shrink-0">
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500/35 to-indigo-500/35 border border-cyan-300/40 flex items-center justify-center keep-cyan-light flex-shrink-0 shadow-md shadow-cyan-500/20">
                     <i data-lucide="droplets" class="w-6 h-6"></i>
                   </div>
                   <div class="min-w-0">
-                    <div class="font-display font-bold text-slate-100 text-lg truncate">K.M Borewells &amp; Enterprises</div>
-                    <div class="text-xs font-mono text-cyan-300 truncate">Sriperumbudur • C.R.I. Pumps Dealer</div>
+                    <div class="font-display font-bold keep-light text-lg truncate">K.M Borewells &amp; Enterprises</div>
+                    <div class="text-xs font-mono keep-cyan-light truncate">Sriperumbudur • C.R.I. Pumps Dealer</div>
                   </div>
                 </div>
               </div>
@@ -461,7 +528,7 @@
               <div class="p-7 sm:p-8 flex flex-col flex-grow space-y-5">
                 <div class="space-y-2">
                   <h3 class="text-2xl font-bold font-display text-white">K.M Borewells &amp; K.M Enterprises</h3>
-                  <p class="text-xs font-mono text-cyan-400">Borewell Drilling &amp; Authorised C.R.I. Pumps Dealer</p>
+                  <p class="text-xs font-mono bg-gradient-to-r from-cyan-400 to-indigo-400 bg-clip-text text-transparent font-semibold">Borewell Drilling &amp; Authorised C.R.I. Pumps Dealer</p>
                   <p class="text-slate-300 text-sm leading-relaxed pt-1">
                     Dual-division business website combining hydraulic borewell drilling services with an authorised C.R.I. Pumps retail dealership, built for streamlined product discovery and customer enquiries.
                   </p>
@@ -483,15 +550,15 @@
                 </ul>
 
                 <div class="flex flex-wrap gap-2 pt-1">
-                  <span class="px-3 py-1 rounded-full bg-slate-500/10 border border-slate-500/20 text-slate-300 text-[11px] font-mono">Catalogue Search</span>
-                  <span class="px-3 py-1 rounded-full bg-slate-500/10 border border-slate-500/20 text-slate-300 text-[11px] font-mono">Scope Estimator</span>
-                  <span class="px-3 py-1 rounded-full bg-slate-500/10 border border-slate-500/20 text-slate-300 text-[11px] font-mono">WhatsApp Flow</span>
-                  <span class="px-3 py-1 rounded-full bg-slate-500/10 border border-slate-500/20 text-slate-300 text-[11px] font-mono">Render</span>
+                  <span class="skill-pill px-3 py-1 rounded-full text-slate-300 text-[11px] font-mono">Catalogue Search</span>
+                  <span class="skill-pill px-3 py-1 rounded-full text-slate-300 text-[11px] font-mono">Scope Estimator</span>
+                  <span class="skill-pill px-3 py-1 rounded-full text-slate-300 text-[11px] font-mono">WhatsApp Flow</span>
+                  <span class="skill-pill px-3 py-1 rounded-full text-slate-300 text-[11px] font-mono">Render</span>
                 </div>
 
                 <div class="pt-4 mt-auto border-t border-slate-500/20 flex flex-wrap items-center justify-between gap-4">
                   <span class="text-[11px] font-mono text-slate-400 truncate">km-borewell.onrender.com</span>
-                  <a href="https://km-borewell.onrender.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-slate-100 text-xs font-semibold shadow-md transition-colors">
+                  <a href="https://km-borewell.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn-gradient-cyan inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold">
                     <span>Visit Live Site</span>
                     <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                   </a>
@@ -500,24 +567,25 @@
             </article>
 
             <!-- Project 2: eco--mart -->
-            <article class="glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-emerald-500/40 bg-slate-900/70 shadow-md transition-colors flex flex-col">
-              <div class="h-44 bg-gradient-to-br from-slate-900 via-emerald-950 to-teal-950 border-b border-white/10 p-6 flex flex-col justify-between relative">
+            <article class="glass-panel grad-card grad-card-emerald rounded-3xl overflow-hidden flex flex-col">
+              <div class="accent-top-emerald"></div>
+              <div class="h-44 banner-grid bg-gradient-to-br from-[#071915] via-[#06322b] to-[#0b3e42] border-b border-emerald-400/20 p-6 flex flex-col justify-between relative">
                 <div class="flex items-center justify-between gap-3">
-                  <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-mono uppercase tracking-wider">
+                  <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/35 keep-emerald-light text-[11px] font-mono uppercase tracking-wider">
                     Marketplace Portal
                   </span>
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-mono">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/35 keep-emerald-light text-[11px] font-mono">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                     Live
                   </span>
                 </div>
                 <div class="flex items-center gap-4">
-                  <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300 flex-shrink-0">
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500/35 to-cyan-500/30 border border-emerald-300/40 flex items-center justify-center keep-emerald-light flex-shrink-0 shadow-md shadow-emerald-500/20">
                     <i data-lucide="leaf" class="w-6 h-6"></i>
                   </div>
                   <div class="min-w-0">
-                    <div class="font-display font-bold text-slate-100 text-lg truncate">eco--mart</div>
-                    <div class="text-xs font-mono text-emerald-300 truncate">Recycling &amp; Green Logistics Ecosystem</div>
+                    <div class="font-display font-bold keep-light text-lg truncate">eco--mart</div>
+                    <div class="text-xs font-mono keep-emerald-light truncate">Recycling &amp; Green Logistics Ecosystem</div>
                   </div>
                 </div>
               </div>
@@ -525,7 +593,7 @@
               <div class="p-7 sm:p-8 flex flex-col flex-grow space-y-5">
                 <div class="space-y-2">
                   <h3 class="text-2xl font-bold font-display text-white">eco--mart</h3>
-                  <p class="text-xs font-mono text-emerald-400">Eco Marketplace &amp; Green Logistics Platform</p>
+                  <p class="text-xs font-mono bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent font-semibold">Eco Marketplace &amp; Green Logistics Platform</p>
                   <p class="text-slate-300 text-sm leading-relaxed pt-1">
                     India-focused recycling marketplace and green logistics portal designed to connect verified sellers, buyers, and third-party transport partners for recyclable materials and industrial scrap trading.
                   </p>
@@ -547,15 +615,15 @@
                 </ul>
 
                 <div class="flex flex-wrap gap-2 pt-1">
-                  <span class="px-3 py-1 rounded-full bg-slate-500/10 border border-slate-500/20 text-slate-300 text-[11px] font-mono">Role-Based Auth</span>
-                  <span class="px-3 py-1 rounded-full bg-slate-500/10 border border-slate-500/20 text-slate-300 text-[11px] font-mono">Seller / Buyer</span>
-                  <span class="px-3 py-1 rounded-full bg-slate-500/10 border border-slate-500/20 text-slate-300 text-[11px] font-mono">Green Logistics</span>
-                  <span class="px-3 py-1 rounded-full bg-slate-500/10 border border-slate-500/20 text-slate-300 text-[11px] font-mono">Netlify</span>
+                  <span class="skill-pill px-3 py-1 rounded-full text-slate-300 text-[11px] font-mono">Role-Based Auth</span>
+                  <span class="skill-pill px-3 py-1 rounded-full text-slate-300 text-[11px] font-mono">Seller / Buyer</span>
+                  <span class="skill-pill px-3 py-1 rounded-full text-slate-300 text-[11px] font-mono">Green Logistics</span>
+                  <span class="skill-pill px-3 py-1 rounded-full text-slate-300 text-[11px] font-mono">Netlify</span>
                 </div>
 
                 <div class="pt-4 mt-auto border-t border-slate-500/20 flex flex-wrap items-center justify-between gap-4">
                   <span class="text-[11px] font-mono text-slate-400 truncate">ecomartzz.netlify.app</span>
-                  <a href="https://ecomartzz.netlify.app/register" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-slate-100 text-xs font-semibold shadow-md transition-colors">
+                  <a href="https://ecomartzz.netlify.app/register" target="_blank" rel="noopener noreferrer" class="btn-gradient-emerald inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold">
                     <span>Visit Live Site</span>
                     <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                   </a>
@@ -565,8 +633,8 @@
 
           </div>
 
-          <div class="glass-panel rounded-2xl p-6 border border-amber-500/25 bg-slate-900/60 text-center">
-            <p class="text-xs sm:text-sm font-mono text-slate-300">
+          <div class="glass-panel rounded-2xl p-6 text-center">
+            <p class="text-xs sm:text-sm font-mono bg-gradient-to-r from-indigo-400 via-cyan-400 to-emerald-400 bg-clip-text text-transparent font-medium">
               More projects coming soon as I continue learning and building real-world software applications.
             </p>
           </div>
@@ -574,13 +642,13 @@
       </section>
 
       <!-- CERTIFICATIONS SECTION -->
-      <section id="certifications" class="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 relative border-t border-white/10">
+      <section id="certifications" class="section-divider py-24 sm:py-32 px-4 sm:px-6 lg:px-8 relative">
         <div class="max-w-6xl mx-auto w-full space-y-16">
           <div class="text-center max-w-3xl mx-auto space-y-4">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-xs font-mono tracking-wider uppercase">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-purple-500/15 to-pink-500/15 border border-purple-400/30 text-purple-400 text-xs font-mono tracking-wider uppercase">
               Credentials
             </div>
-            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold font-display text-white tracking-tight">
+            <h2 class="grad-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold font-display tracking-tight leading-tight">
               Certifications
             </h2>
             <p class="text-slate-300 font-mono text-sm sm:text-base">
@@ -589,94 +657,130 @@
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="glass-panel rounded-3xl p-8 border border-white/10 bg-slate-900/50 text-center space-y-4">
-              <div class="w-14 h-14 rounded-2xl bg-purple-500/10 border border-purple-500/20 text-purple-400 flex items-center justify-center mx-auto text-2xl">☁️</div>
-              <div class="text-lg font-bold text-white">Coming Soon</div>
-              <div class="text-xs text-purple-300 font-mono">Waiting for Certificate Upload</div>
+            <div class="glass-panel grad-card grad-card-violet rounded-3xl overflow-hidden text-center">
+              <div class="accent-top-indigo"></div>
+              <div class="p-8 space-y-4">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500/25 to-indigo-500/20 border border-purple-400/35 flex items-center justify-center mx-auto text-2xl">☁️</div>
+                <div class="text-lg font-bold text-white">Coming Soon</div>
+                <div class="text-xs text-purple-400 font-mono">Waiting for Certificate Upload</div>
+              </div>
             </div>
 
-            <div class="glass-panel rounded-3xl p-8 border border-white/10 bg-slate-900/50 text-center space-y-4">
-              <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center mx-auto text-2xl">📄</div>
-              <div class="text-lg font-bold text-white">Coming Soon</div>
-              <div class="text-xs text-cyan-300 font-mono">Waiting for Certificate Upload</div>
+            <div class="glass-panel grad-card grad-card-cyan rounded-3xl overflow-hidden text-center">
+              <div class="accent-top-cyan"></div>
+              <div class="p-8 space-y-4">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500/25 to-blue-500/20 border border-cyan-400/35 flex items-center justify-center mx-auto text-2xl">📄</div>
+                <div class="text-lg font-bold text-white">Coming Soon</div>
+                <div class="text-xs text-cyan-400 font-mono">Waiting for Certificate Upload</div>
+              </div>
             </div>
 
-            <div class="glass-panel rounded-3xl p-8 border border-white/10 bg-slate-900/50 text-center space-y-4">
-              <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto text-2xl">🏆</div>
-              <div class="text-lg font-bold text-white">Coming Soon</div>
-              <div class="text-xs text-emerald-300 font-mono">Waiting for Certificate Upload</div>
+            <div class="glass-panel grad-card grad-card-emerald rounded-3xl overflow-hidden text-center">
+              <div class="accent-top-emerald"></div>
+              <div class="p-8 space-y-4">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500/25 to-teal-500/20 border border-emerald-400/35 flex items-center justify-center mx-auto text-2xl">🏆</div>
+                <div class="text-lg font-bold text-white">Coming Soon</div>
+                <div class="text-xs text-emerald-400 font-mono">Waiting for Certificate Upload</div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       <!-- CONTACT SECTION -->
-      <section id="contact" class="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 relative border-t border-white/10">
+      <section id="contact" class="section-divider section-alt py-24 sm:py-32 px-4 sm:px-6 lg:px-8 relative">
         <div class="max-w-7xl mx-auto w-full space-y-16">
           <div class="text-center max-w-3xl mx-auto space-y-4">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-mono tracking-wider uppercase">
-              <i data-lucide="send" class="w-3.5 h-3.5"></i> Contact & Connections
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-indigo-500/15 to-cyan-500/15 border border-indigo-400/30 text-indigo-400 text-xs font-mono tracking-wider uppercase">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i> Contact &amp; Connections
             </div>
-            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold font-display text-white tracking-tight">
+            <h2 class="grad-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold font-display tracking-tight leading-tight">
               Get In Touch
             </h2>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <a href="mailto:ayishaparveena36@gmail.com" class="glass-panel rounded-3xl p-7 border border-white/10 bg-slate-900/60 hover:border-indigo-500/50 transition-colors flex flex-col justify-between space-y-6">
-              <div class="text-xs font-mono text-slate-400 uppercase">Email Address</div>
-              <div class="text-sm font-bold text-white break-all">ayishaparveena36@gmail.com</div>
-              <div class="text-xs text-indigo-400 font-mono">Send Email &rarr;</div>
+            <a href="mailto:ayishaparveena36@gmail.com" class="glass-panel grad-card rounded-3xl overflow-hidden flex flex-col justify-between">
+              <div class="accent-top-indigo"></div>
+              <div class="p-7 flex flex-col justify-between space-y-5 flex-grow">
+                <div class="flex items-center justify-between">
+                  <div class="text-xs font-mono text-slate-400 uppercase">Email Address</div>
+                  <i data-lucide="mail" class="w-4 h-4 text-indigo-400"></i>
+                </div>
+                <div class="text-sm font-bold text-white break-all">ayishaparveena36@gmail.com</div>
+                <div class="text-xs text-indigo-400 font-mono">Send Email &rarr;</div>
+              </div>
             </a>
 
-            <a href="tel:+917092320571" class="glass-panel rounded-3xl p-7 border border-white/10 bg-slate-900/60 hover:border-cyan-500/50 transition-colors flex flex-col justify-between space-y-6">
-              <div class="text-xs font-mono text-slate-400 uppercase">Phone Number</div>
-              <div class="text-base font-bold text-white">+91 7092320571</div>
-              <div class="text-xs text-cyan-400 font-mono">Call &rarr;</div>
+            <a href="tel:+917092320571" class="glass-panel grad-card grad-card-cyan rounded-3xl overflow-hidden flex flex-col justify-between">
+              <div class="accent-top-cyan"></div>
+              <div class="p-7 flex flex-col justify-between space-y-5 flex-grow">
+                <div class="flex items-center justify-between">
+                  <div class="text-xs font-mono text-slate-400 uppercase">Phone Number</div>
+                  <i data-lucide="phone" class="w-4 h-4 text-cyan-400"></i>
+                </div>
+                <div class="text-base font-bold text-white">+91 7092320571</div>
+                <div class="text-xs text-cyan-400 font-mono">Call &rarr;</div>
+              </div>
             </a>
 
-            <a href="https://github.com/Ayisha2005" target="_blank" rel="noopener noreferrer" class="glass-panel rounded-3xl p-7 border border-white/10 bg-slate-900/60 hover:border-purple-500/50 transition-colors flex flex-col justify-between space-y-6">
-              <div class="text-xs font-mono text-slate-400 uppercase">GitHub</div>
-              <div class="text-sm font-bold text-white">github.com/Ayisha2005</div>
-              <div class="text-xs text-purple-400 font-mono">View Profile &rarr;</div>
+            <a href="https://github.com/Ayisha2005" target="_blank" rel="noopener noreferrer" class="glass-panel grad-card grad-card-violet rounded-3xl overflow-hidden flex flex-col justify-between">
+              <div class="accent-top-amber"></div>
+              <div class="p-7 flex flex-col justify-between space-y-5 flex-grow">
+                <div class="flex items-center justify-between">
+                  <div class="text-xs font-mono text-slate-400 uppercase">GitHub</div>
+                  <i data-lucide="code-2" class="w-4 h-4 text-purple-400"></i>
+                </div>
+                <div class="text-sm font-bold text-white">github.com/Ayisha2005</div>
+                <div class="text-xs text-purple-400 font-mono">View Profile &rarr;</div>
+              </div>
             </a>
 
-            <a href="https://www.linkedin.com/in/ayisha-parveen-a-5539bb301" target="_blank" rel="noopener noreferrer" class="glass-panel rounded-3xl p-7 border border-white/10 bg-slate-900/60 hover:border-emerald-500/50 transition-colors flex flex-col justify-between space-y-6">
-              <div class="text-xs font-mono text-slate-400 uppercase">LinkedIn</div>
-              <div class="text-sm font-bold text-white">linkedin.com/in/ayisha-parveen-a</div>
-              <div class="text-xs text-emerald-400 font-mono">Connect &rarr;</div>
+            <a href="https://www.linkedin.com/in/ayisha-parveen-a-5539bb301" target="_blank" rel="noopener noreferrer" class="glass-panel grad-card grad-card-emerald rounded-3xl overflow-hidden flex flex-col justify-between">
+              <div class="accent-top-emerald"></div>
+              <div class="p-7 flex flex-col justify-between space-y-5 flex-grow">
+                <div class="flex items-center justify-between">
+                  <div class="text-xs font-mono text-slate-400 uppercase">LinkedIn</div>
+                  <i data-lucide="briefcase" class="w-4 h-4 text-emerald-400"></i>
+                </div>
+                <div class="text-sm font-bold text-white">linkedin.com/in/ayisha-parveen-a</div>
+                <div class="text-xs text-emerald-400 font-mono">Connect &rarr;</div>
+              </div>
             </a>
           </div>
 
           <!-- Contact Form -->
-          <div class="glass-panel rounded-3xl p-8 sm:p-12 border border-white/10 bg-slate-900/70 shadow-md max-w-4xl mx-auto">
-            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-6">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div>
-                  <label for="form-name" class="block text-xs font-mono text-slate-300 mb-2">Name *</label>
-                  <input type="text" id="form-name" required placeholder="Your Name" class="w-full px-4 py-3.5 rounded-2xl bg-slate-950 border border-white/10 text-white text-sm focus:outline-none focus:border-indigo-500" />
+          <div class="glass-panel rounded-3xl overflow-hidden max-w-4xl mx-auto">
+            <div class="accent-top-spectrum"></div>
+            <div class="p-8 sm:p-12">
+              <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div>
+                    <label for="form-name" class="block text-xs font-mono text-slate-300 mb-2">Name *</label>
+                    <input type="text" id="form-name" required placeholder="Your Name" class="hifi-input w-full px-4 py-3.5 rounded-2xl text-sm" />
+                  </div>
+                  <div>
+                    <label for="form-email" class="block text-xs font-mono text-slate-300 mb-2">Email *</label>
+                    <input type="email" id="form-email" required placeholder="name@company.com" class="hifi-input w-full px-4 py-3.5 rounded-2xl text-sm" />
+                  </div>
                 </div>
+
                 <div>
-                  <label for="form-email" class="block text-xs font-mono text-slate-300 mb-2">Email *</label>
-                  <input type="email" id="form-email" required placeholder="name@company.com" class="w-full px-4 py-3.5 rounded-2xl bg-slate-950 border border-white/10 text-white text-sm focus:outline-none focus:border-indigo-500" />
+                  <label for="form-subject" class="block text-xs font-mono text-slate-300 mb-2">Subject</label>
+                  <input type="text" id="form-subject" placeholder="Opportunity / Inquiry" class="hifi-input w-full px-4 py-3.5 rounded-2xl text-sm" />
                 </div>
-              </div>
 
-              <div>
-                <label for="form-subject" class="block text-xs font-mono text-slate-300 mb-2">Subject</label>
-                <input type="text" id="form-subject" placeholder="Opportunity / Inquiry" class="w-full px-4 py-3.5 rounded-2xl bg-slate-950 border border-white/10 text-white text-sm focus:outline-none focus:border-indigo-500" />
-              </div>
+                <div>
+                  <label for="form-message" class="block text-xs font-mono text-slate-300 mb-2">Message *</label>
+                  <textarea id="form-message" required rows="4" placeholder="Your Message..." class="hifi-input w-full px-4 py-3.5 rounded-2xl text-sm resize-none"></textarea>
+                </div>
 
-              <div>
-                <label for="form-message" class="block text-xs font-mono text-slate-300 mb-2">Message *</label>
-                <textarea id="form-message" required rows="4" placeholder="Your Message..." class="w-full px-4 py-3.5 rounded-2xl bg-slate-950 border border-white/10 text-white text-sm focus:outline-none focus:border-indigo-500 resize-none"></textarea>
-              </div>
-
-              <button type="submit" id="contact-submit-btn" class="w-full py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 transition-colors">
-                <i data-lucide="send" class="w-4 h-4" id="submit-btn-icon"></i>
-                <span id="submit-btn-text">Send Message</span>
-              </button>
-            </form>
+                <button type="submit" id="contact-submit-btn" class="btn-gradient-primary w-full py-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2">
+                  <i data-lucide="send" class="w-4 h-4" id="submit-btn-icon"></i>
+                  <span id="submit-btn-text">Send Message</span>
+                </button>
+              </form>
+            </div>
           </div>
         </div>
       </section>
@@ -684,37 +788,37 @@
     </main>
 
     <!-- FOOTER -->
-    <footer class="py-16 px-4 sm:px-6 lg:px-8 border-t border-white/10 bg-slate-950 text-slate-400 text-xs">
+    <footer class="section-divider site-footer py-14 px-4 sm:px-6 lg:px-8 text-slate-400 text-xs relative">
       <div class="max-w-7xl mx-auto w-full flex flex-col md:flex-row items-center justify-between gap-8">
         <div class="flex items-center gap-4">
-          <div class="w-14 h-14 rounded-full overflow-hidden p-[2px] bg-gradient-to-tr from-indigo-500 via-cyan-400 to-emerald-400 shadow-md">
+          <div class="avatar-ring-spectrum w-14 h-14 rounded-full overflow-hidden p-[2px] shadow-md">
             <img src="profile.jpg" alt="Ayisha Parveen A" loading="lazy" class="w-full h-full object-cover rounded-full">
           </div>
           <div>
             <div class="font-bold text-white text-lg font-display">Ayisha Parveen A</div>
-            <div class="text-xs text-cyan-400 font-mono">Aspiring Software Developer</div>
+            <div class="text-xs font-mono bg-gradient-to-r from-cyan-400 to-indigo-400 bg-clip-text text-transparent font-semibold">Aspiring Software Developer</div>
             <div class="text-[10px] text-emerald-400 font-mono">Apollo Engineering College</div>
           </div>
         </div>
 
         <div class="flex items-center gap-4">
-          <a href="https://github.com/Ayisha2005" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" class="p-3 rounded-full bg-white/5 border border-white/10 text-white hover:text-indigo-400 transition-colors">
+          <a href="https://github.com/Ayisha2005" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" class="grad-card grad-card-violet p-3 rounded-full glass-panel text-slate-200 hover:text-indigo-400">
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
           </a>
-          <a href="https://www.linkedin.com/in/ayisha-parveen-a-5539bb301" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" class="p-3 rounded-full bg-white/5 border border-white/10 text-white hover:text-cyan-400 transition-colors">
+          <a href="https://www.linkedin.com/in/ayisha-parveen-a-5539bb301" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" class="grad-card grad-card-cyan p-3 rounded-full glass-panel text-slate-200 hover:text-cyan-400">
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
           </a>
-          <a href="mailto:ayishaparveena36@gmail.com" aria-label="Gmail Email" class="p-3 rounded-full bg-white/5 border border-white/10 text-white hover:text-emerald-400 transition-colors">
+          <a href="mailto:ayishaparveena36@gmail.com" aria-label="Gmail Email" class="grad-card grad-card-emerald p-3 rounded-full glass-panel text-slate-200 hover:text-emerald-400">
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L12 9.408l8.073-5.915C21.691 2.279 24 3.434 24 5.457z"/></svg>
           </a>
         </div>
 
         <div class="flex items-center gap-6">
-          <div class="text-right text-[11px] text-slate-500">
+          <div class="text-right text-[11px] text-slate-400">
             © 2026 Ayisha Parveen A.<br>All rights reserved.
           </div>
-          <button onclick="scrollToTop()" class="p-3.5 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 hover:text-white transition-colors" aria-label="Scroll to top">
-            <i data-lucide="arrow-up" class="w-4 h-4 text-cyan-400"></i>
+          <button onclick="scrollToTop()" class="btn-gradient-primary p-3.5 rounded-full" aria-label="Scroll to top">
+            <i data-lucide="arrow-up" class="w-4 h-4"></i>
           </button>
         </div>
 
