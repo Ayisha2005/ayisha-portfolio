@@ -530,6 +530,17 @@ function applyPortfolioData(data) {
     setLink('contact-phone-card', `tel:${cleanPhone}`);
     setText('contact-phone-text', c.phone);
   }
+  const waRaw = String(c.whatsappNumber || c.phone || '').replace(/[^\d]/g, '');
+  if (waRaw) {
+    const waMsg = c.whatsappMessage || 'Hi Ayisha, I visited your portfolio and would like to connect!';
+    const waUrl = `https://wa.me/${waRaw}?text=${encodeURIComponent(waMsg)}`;
+    ['hero-whatsapp-link', 'contact-whatsapp-card', 'footer-whatsapp-link', 'whatsapp-fab'].forEach(id => {
+      setLink(id, waUrl, false);
+    });
+    if (c.phone) {
+      setText('contact-whatsapp-text', c.phone);
+    }
+  }
   if (c.githubUrl) {
     setLink('hero-github-link', c.githubUrl, false);
     setLink('footer-github-link', c.githubUrl, false);
@@ -575,8 +586,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // 3. Load Latest Portfolio Data (non-blocking; static HTML renders immediately as fallback)
-  fetch('data/portfolio.json', { cache: 'no-cache' })
+  // 3. Load Latest Portfolio Data (non-blocking; timestamp bypasses stale 10-min CDN cache)
+  fetch(`data/portfolio.json?t=${Date.now()}`, { cache: 'no-cache' })
     .then(res => (res.ok ? res.json() : null))
     .then(data => {
       if (data) applyPortfolioData(data);
