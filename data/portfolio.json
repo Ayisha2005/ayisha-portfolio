@@ -152,11 +152,11 @@
           "Catalogue Search",
           "Scope Estimator",
           "WhatsApp Flow",
-          "Render"
+          "Custom Domain"
         ],
-        "liveUrl": "https://km-borewell.onrender.com/",
+        "liveUrl": "https://kmborewells.com/",
         "repoUrl": "",
-        "domain": "km-borewell.onrender.com",
+        "domain": "kmborewells.com",
         "icon": "droplets",
         "theme": "cyan",
         "imageUrl": ""
