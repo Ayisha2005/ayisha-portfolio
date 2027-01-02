@@ -8,7 +8,7 @@
 // =========================================================================
 const ADMIN_CONFIG = {
   email: 'ayishaparveena36@gmail.com',
-  dummyPassword: 'ChangeMe@2027'
+  dummyPassword: 'Ayisha2005@'
 };
 
 const REPO_OWNER = 'Ayisha2005';
