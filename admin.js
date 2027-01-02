@@ -1,5 +1,15 @@
-// Owner-Only GitHub-Backed Admin Console for Ayisha Parveen A Portfolio
-// Zero hardcoded passwords/tokens. Authenticates via GitHub Fine-Grained PAT scoped to ayisha-portfolio.
+// Owner Admin Console for Ayisha Parveen A Portfolio (/admin)
+// =========================================================================
+// EDIT YOUR EMAIL & DUMMY PASSWORD IN VS CODE BELOW:
+// IMPORTANT: On a public GitHub Pages site, any password inside client-side
+// JS is visible in View Source / GitHub repo. Do NOT put your real Gmail
+// password here. Use the "GitHub Token (Live)" tab (or connect a token
+// inside the dashboard) for true owner-only authentication & live deploys.
+// =========================================================================
+const ADMIN_CONFIG = {
+  email: 'ayishaparveena36@gmail.com',
+  dummyPassword: 'ChangeMe@2027'
+};
 
 const REPO_OWNER = 'Ayisha2005';
 const REPO_NAME = 'ayisha-portfolio';
@@ -7,8 +17,13 @@ const REPO_BRANCH = 'main';
 const DATA_PATH = 'data/portfolio.json';
 const SESSION_KEY = 'ayisha_admin_token_session';
 const LOCAL_KEY = 'ayisha_admin_token_local';
+const DEMO_SESSION_KEY = 'ayisha_admin_demo_auth';
+const DRAFT_KEY = 'ayisha_admin_draft_json';
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // 5 MB
 const MAX_PDF_BYTES = 10 * 1024 * 1024;  // 10 MB
+
+// Resolve site root cleanly whether served at /admin/ or /admin.html
+const SITE_BASE = /\/admin(\/|$)/.test(window.location.pathname) ? '../' : './';
 
 const THEME_OPTIONS = ['indigo', 'cyan', 'emerald', 'amber'];
 const DOT_OPTIONS = ['', 'blue', 'amber', 'cyan', 'purple', 'orange', 'emerald', 'indigo', 'pink'];
@@ -17,6 +32,8 @@ const EDU_ICON_OPTIONS = ['graduation-cap', 'school', 'book-open', 'award'];
 const SKILL_ICON_OPTIONS = ['code-2', 'database', 'wrench', 'sparkles', 'cpu', 'globe', 'layers', 'terminal'];
 
 let state = {
+  authMode: '', // 'github' | 'demo'
+  loginModeTab: 'email', // 'email' | 'token'
   token: '',
   login: '',
   activeTab: 'overview',
@@ -51,6 +68,13 @@ function sanitizeUrl(url, allowMailTel = true) {
   } catch {
     return '';
   }
+}
+
+function resolveAssetHref(repoPath) {
+  const safe = sanitizeUrl(repoPath, false);
+  if (!safe) return '';
+  if (/^https?:\/\//i.test(safe) || safe.startsWith('blob:')) return safe;
+  return `${SITE_BASE}${safe.replace(/^\.?\//, '')}`;
 }
 
 function slugify(text) {
@@ -130,6 +154,12 @@ function showToast(message, isError = false) {
   }, 3800);
 }
 
+function updatePublishButtonLabel() {
+  const btnText = document.getElementById('publish-btn-text');
+  if (!btnText) return;
+  btnText.textContent = state.token ? 'Publish Live' : 'Save Local Draft';
+}
+
 function markDirty() {
   state.dirty = true;
   updateDirtyIndicator();
@@ -146,7 +176,7 @@ function updateDirtyIndicator() {
       : 'Unsaved changes';
   } else {
     el.className = 'text-emerald-400';
-    el.textContent = 'All changes published';
+    el.textContent = state.token ? 'All changes published' : 'Draft Mode (local)';
   }
 }
 
@@ -188,26 +218,70 @@ async function verifyOwnerToken(token) {
   state.token = token.trim();
   const user = await ghRequest('/user');
   if (!user || !user.login || user.login.toLowerCase() !== REPO_OWNER.toLowerCase()) {
-    throw new Error(`Access denied: signed in as "${user?.login || 'unknown'}". Only @${REPO_OWNER} can open this admin console.`);
+    throw new Error(`Access denied: signed in as "${user?.login || 'unknown'}". Only @${REPO_OWNER} can publish to this site.`);
   }
   const repo = await ghRequest(`/repos/${REPO_OWNER}/${REPO_NAME}`);
   if (!repo?.permissions?.push) {
     throw new Error('This token does not have Contents: Read and write permission on ayisha-portfolio.');
   }
   state.login = user.login;
+  state.authMode = 'github';
 }
 
-async function loadPortfolioData() {
+function normalizePortfolioData(data) {
+  const d = data && typeof data === 'object' ? data : {};
+  d.profile = d.profile || {};
+  d.about = d.about || {};
+  d.about.paragraphs = Array.isArray(d.about.paragraphs) ? d.about.paragraphs : [];
+  d.about.cards = Array.isArray(d.about.cards) ? d.about.cards : [];
+  d.education = d.education || {};
+  d.education.items = Array.isArray(d.education.items) ? d.education.items : [];
+  d.skills = d.skills || {};
+  d.skills.categories = Array.isArray(d.skills.categories) ? d.skills.categories : [];
+  d.projects = d.projects || {};
+  d.projects.items = Array.isArray(d.projects.items) ? d.projects.items : [];
+  d.certifications = d.certifications || {};
+  d.certifications.items = Array.isArray(d.certifications.items) ? d.certifications.items : [];
+  d.contact = d.contact || {};
+  d.contact.emailjs = d.contact.emailjs || {};
+  return d;
+}
+
+async function loadPortfolioData(preferDraft = false) {
+  if (!state.token) {
+    // Email & Password local draft mode
+    if (preferDraft) {
+      const draftRaw = localStorage.getItem(DRAFT_KEY);
+      if (draftRaw) {
+        try {
+          state.data = normalizePortfolioData(JSON.parse(draftRaw));
+          state.dataSha = null;
+          state.dirty = false;
+          state.pendingUploads = {};
+          updateDirtyIndicator();
+          return;
+        } catch {}
+      }
+    }
+    const raw = await fetch(`${SITE_BASE}${DATA_PATH}?v=${Date.now()}`, { cache: 'no-cache' });
+    if (!raw.ok) throw new Error('Could not load data/portfolio.json.');
+    state.data = normalizePortfolioData(await raw.json());
+    state.dataSha = null;
+    state.dirty = false;
+    state.pendingUploads = {};
+    updateDirtyIndicator();
+    return;
+  }
+
   try {
     const res = await ghRequest(`/repos/${REPO_OWNER}/${REPO_NAME}/contents/${DATA_PATH}?ref=${REPO_BRANCH}&_=${Date.now()}`);
     state.dataSha = res.sha;
-    state.data = JSON.parse(base64ToUtf8(res.content));
+    state.data = normalizePortfolioData(JSON.parse(base64ToUtf8(res.content)));
   } catch (err) {
     if (err.status === 404) {
-      // Fallback to public JSON if not yet created in branch
-      const raw = await fetch(`${DATA_PATH}?v=${Date.now()}`);
+      const raw = await fetch(`${SITE_BASE}${DATA_PATH}?v=${Date.now()}`, { cache: 'no-cache' });
       if (raw.ok) {
-        state.data = await raw.json();
+        state.data = normalizePortfolioData(await raw.json());
         state.dataSha = null;
       } else {
         throw new Error('Could not find data/portfolio.json in the repository.');
@@ -216,28 +290,16 @@ async function loadPortfolioData() {
       throw err;
     }
   }
-  // Ensure required structures always exist
-  state.data.profile = state.data.profile || {};
-  state.data.about = state.data.about || { paragraphs: [], cards: [] };
-  state.data.about.paragraphs = Array.isArray(state.data.about.paragraphs) ? state.data.about.paragraphs : [];
-  state.data.about.cards = Array.isArray(state.data.about.cards) ? state.data.about.cards : [];
-  state.data.education = state.data.education || { items: [] };
-  state.data.education.items = Array.isArray(state.data.education.items) ? state.data.education.items : [];
-  state.data.skills = state.data.skills || { categories: [] };
-  state.data.skills.categories = Array.isArray(state.data.skills.categories) ? state.data.skills.categories : [];
-  state.data.projects = state.data.projects || { items: [] };
-  state.data.projects.items = Array.isArray(state.data.projects.items) ? state.data.projects.items : [];
-  state.data.certifications = state.data.certifications || { items: [] };
-  state.data.certifications.items = Array.isArray(state.data.certifications.items) ? state.data.certifications.items : [];
-  state.data.contact = state.data.contact || { emailjs: {} };
-  state.data.contact.emailjs = state.data.contact.emailjs || {};
-
   state.dirty = false;
   state.pendingUploads = {};
   updateDirtyIndicator();
 }
 
 async function fetchLatestBuild() {
+  if (!state.token) {
+    state.latestBuild = null;
+    return;
+  }
   try {
     state.latestBuild = await ghRequest(`/repos/${REPO_OWNER}/${REPO_NAME}/pages/builds/latest`);
   } catch {
@@ -260,11 +322,7 @@ async function putRepoFile(repoPath, base64Content, message, knownSha = undefine
   if (sha === undefined) {
     sha = await getFileSha(repoPath);
   }
-  const payload = {
-    message,
-    content: base64Content,
-    branch: REPO_BRANCH
-  };
+  const payload = { message, content: base64Content, branch: REPO_BRANCH };
   if (sha) payload.sha = sha;
   try {
     return await ghRequest(`/repos/${REPO_OWNER}/${REPO_NAME}/contents/${repoPath}`, {
@@ -273,7 +331,6 @@ async function putRepoFile(repoPath, base64Content, message, knownSha = undefine
       body: JSON.stringify(payload)
     });
   } catch (err) {
-    // Retry once on 409 conflict with freshly fetched SHA
     if (err.status === 409) {
       const freshSha = await getFileSha(repoPath);
       if (freshSha) payload.sha = freshSha;
@@ -291,6 +348,25 @@ async function putRepoFile(repoPath, base64Content, message, knownSha = undefine
 async function publishAllChanges() {
   if (state.publishing) return;
   const uploadPaths = Object.keys(state.pendingUploads);
+
+  // Local draft mode (Email & Password login without GitHub token yet)
+  if (!state.token) {
+    try {
+      state.data.updatedAt = new Date().toISOString();
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(state.data));
+      state.dirty = false;
+      updateDirtyIndicator();
+      const note = uploadPaths.length > 0
+        ? `Local draft saved in this browser. Connect a GitHub token to upload ${uploadPaths.length} queued file(s) and publish live.`
+        : 'Local draft saved in this browser. Connect a GitHub token below to publish live for visitors.';
+      setStatusBar(escapeHtml(note), 'info');
+      showToast('Draft saved locally!');
+    } catch (err) {
+      showToast(`Could not save draft: ${err.message}`, true);
+    }
+    return;
+  }
+
   if (!state.dirty && uploadPaths.length === 0) {
     showToast('No changes to publish.');
     return;
@@ -322,23 +398,20 @@ async function publishAllChanges() {
     );
     state.dataSha = jsonRes?.content?.sha || state.dataSha;
 
-    // Clean preview blob URLs
     uploadPaths.forEach(p => {
       const u = state.pendingUploads[p]?.previewUrl;
       if (u && u.startsWith('blob:')) URL.revokeObjectURL(u);
     });
     state.pendingUploads = {};
     state.dirty = false;
+    localStorage.removeItem(DRAFT_KEY);
     updateDirtyIndicator();
 
     await fetchLatestBuild();
     renderCurrentTab();
 
     const commitSha = (jsonRes?.commit?.sha || '').slice(0, 7);
-    setStatusBar(
-      `Published! Commit ${escapeHtml(commitSha || 'done')}. GitHub Pages typically updates in ~1 minute.`,
-      'success'
-    );
+    setStatusBar(`Published! Commit ${escapeHtml(commitSha || 'done')}. GitHub Pages typically updates in ~1 minute.`, 'success');
     showToast('Published live to GitHub Pages!');
   } catch (err) {
     console.error(err);
@@ -347,7 +420,40 @@ async function publishAllChanges() {
   } finally {
     state.publishing = false;
     if (btn) btn.disabled = false;
-    if (btnText) btnText.textContent = 'Publish Live';
+    updatePublishButtonLabel();
+  }
+}
+
+async function connectGitHubFromDashboard() {
+  const input = document.getElementById('inline-token-input');
+  const remember = document.getElementById('inline-remember-token')?.checked;
+  const token = (input?.value || '').trim();
+  if (!token) {
+    showToast('Please paste your GitHub token first.', true);
+    return;
+  }
+  try {
+    await verifyOwnerToken(token);
+    if (remember) {
+      localStorage.setItem(LOCAL_KEY, token);
+      sessionStorage.removeItem(SESSION_KEY);
+    } else {
+      sessionStorage.setItem(SESSION_KEY, token);
+      localStorage.removeItem(LOCAL_KEY);
+    }
+    sessionStorage.removeItem(DEMO_SESSION_KEY);
+    document.getElementById('signed-in-user').textContent = `@${state.login} (Live)`;
+    updatePublishButtonLabel();
+    await fetchLatestBuild();
+    state.dataSha = await getFileSha(DATA_PATH);
+    updateDirtyIndicator();
+    renderCurrentTab();
+    setStatusBar('GitHub connected! Click Publish Live to deploy your edits & uploads.', 'success');
+    showToast('Connected to GitHub Live Publishing!');
+  } catch (err) {
+    state.token = '';
+    setStatusBar(`GitHub connection failed: ${escapeHtml(err.message)}`, 'error');
+    showToast(err.message, true);
   }
 }
 
@@ -387,7 +493,6 @@ async function queueProfilePhoto(file) {
   const base64 = await fileToBase64(file);
   const previewUrl = URL.createObjectURL(file);
 
-  // Clear previous queued profile photo if different path
   Object.keys(state.pendingUploads).forEach(k => {
     if (state.pendingUploads[k].kind === 'profile-photo' && k !== repoPath) {
       if (state.pendingUploads[k].previewUrl?.startsWith('blob:')) URL.revokeObjectURL(state.pendingUploads[k].previewUrl);
@@ -400,7 +505,7 @@ async function queueProfilePhoto(file) {
   state.data.profile.imageVersion = String(ts);
   markDirty();
   renderCurrentTab();
-  showToast('Profile photo queued. Click Publish Live to upload.');
+  showToast(state.token ? 'Profile photo queued. Click Publish Live.' : 'Profile photo preview ready. Connect GitHub to upload.');
 }
 
 async function queueResumePdf(file) {
@@ -414,7 +519,7 @@ async function queueResumePdf(file) {
     return;
   }
   const ts = Date.now();
-  const repoPath = 'Ayisha_Parveen_A_Resume.pdf'; // Single shared resume file
+  const repoPath = 'Ayisha_Parveen_A_Resume.pdf';
   const base64 = await fileToBase64(file);
 
   state.pendingUploads[repoPath] = { base64, contentType: file.type, name: file.name, size: file.size, previewUrl: '', kind: 'resume' };
@@ -422,7 +527,7 @@ async function queueResumePdf(file) {
   state.data.profile.resumeVersion = String(ts);
   markDirty();
   renderCurrentTab();
-  showToast('Resume PDF queued. Click Publish Live to upload.');
+  showToast(state.token ? 'Resume PDF queued. Click Publish Live.' : 'Resume PDF queued. Connect GitHub to upload.');
 }
 
 async function queueProjectImage(index, file) {
@@ -445,7 +550,7 @@ async function queueProjectImage(index, file) {
   item.imageUrl = repoPath;
   markDirty();
   renderCurrentTab();
-  showToast('Project cover queued. Click Publish Live to upload.');
+  showToast(state.token ? 'Project cover queued. Click Publish Live.' : 'Cover preview ready. Connect GitHub to upload.');
 }
 
 async function queueCertFile(index, file) {
@@ -469,13 +574,13 @@ async function queueCertFile(index, file) {
   item.fileUrl = repoPath;
   markDirty();
   renderCurrentTab();
-  showToast('Certificate file queued. Click Publish Live to upload.');
+  showToast(state.token ? 'Certificate file queued. Click Publish Live.' : 'Certificate queued. Connect GitHub to upload.');
 }
 
 function getPreviewUrl(repoPath) {
   if (!repoPath) return '';
   if (state.pendingUploads[repoPath]?.previewUrl) return state.pendingUploads[repoPath].previewUrl;
-  return sanitizeUrl(repoPath, false);
+  return resolveAssetHref(repoPath);
 }
 
 // Tab Renderers
@@ -488,6 +593,48 @@ function renderOverview() {
   const buildStatus = build?.status ? build.status.toUpperCase() : 'UNKNOWN';
   const buildColor = build?.status === 'built' ? 'text-emerald-400' : build?.status === 'building' ? 'text-amber-400' : 'text-slate-400';
 
+  const deployCardHtml = state.token
+    ? `
+      <div class="glass-panel rounded-3xl overflow-hidden">
+        <div class="accent-top-cyan"></div>
+        <div class="p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-display font-bold text-white">Live Deployment Status</h2>
+            <p class="text-xs font-mono text-slate-400 mt-1">
+              GitHub Pages: <span class="${buildColor} font-semibold">${escapeHtml(buildStatus)}</span>
+              ${build?.updated_at ? ` • ${escapeHtml(new Date(build.updated_at).toLocaleString())}` : ''}
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="refreshBuildStatus()" class="btn-ghost-grad px-4 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1.5">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i><span>Refresh</span>
+            </button>
+            <a href="../" target="_blank" rel="noopener noreferrer" class="btn-gradient-cyan px-4 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1.5">
+              <span>Open Site</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+      </div>`
+    : `
+      <div class="glass-panel rounded-3xl overflow-hidden">
+        <div class="accent-top-amber"></div>
+        <div class="p-6 sm:p-8 space-y-4">
+          <div>
+            <h2 class="text-lg font-display font-bold text-white">Draft Mode Active — Connect GitHub to Publish Live</h2>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+              You can edit every section, preview uploads, and click <strong>Save Local Draft</strong> right now. When you want changes published live for everyone on <code class="font-mono text-cyan-400">ayisha2005.github.io/ayisha-portfolio/</code>, paste your GitHub Fine-Grained Token below.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 items-center">
+            <input id="inline-token-input" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_..." class="hifi-input flex-grow min-w-[220px] px-4 py-2.5 rounded-xl text-xs font-mono">
+            <label class="flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer"><input id="inline-remember-token" type="checkbox" class="accent-indigo-500"><span>Remember</span></label>
+            <button type="button" onclick="connectGitHubFromDashboard()" class="btn-gradient-primary px-5 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5">
+              <i data-lucide="link" class="w-3.5 h-3.5"></i><span>Connect GitHub</span>
+            </button>
+          </div>
+        </div>
+      </div>`;
+
   return `
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
       <div class="glass-panel rounded-2xl overflow-hidden"><div class="accent-top-indigo"></div><div class="p-5"><div class="text-2xl font-display font-bold text-white">${state.data.projects.items.length}</div><div class="text-xs font-mono text-slate-400">Projects</div></div></div>
@@ -496,29 +643,9 @@ function renderOverview() {
       <div class="glass-panel rounded-2xl overflow-hidden"><div class="accent-top-emerald"></div><div class="p-5"><div class="text-2xl font-display font-bold text-white">${state.data.certifications.items.length}</div><div class="text-xs font-mono text-slate-400">Certifications</div></div></div>
     </div>
 
-    <div class="glass-panel rounded-3xl overflow-hidden">
-      <div class="accent-top-cyan"></div>
-      <div class="p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h2 class="text-lg font-display font-bold text-white">Live Deployment Status</h2>
-          <p class="text-xs font-mono text-slate-400 mt-1">
-            GitHub Pages: <span class="${buildColor} font-semibold">${escapeHtml(buildStatus)}</span>
-            ${build?.updated_at ? ` • ${escapeHtml(new Date(build.updated_at).toLocaleString())}` : ''}
-          </p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="refreshBuildStatus()" class="btn-ghost-grad px-4 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1.5">
-            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i><span>Refresh</span>
-          </button>
-          <a href="./" target="_blank" rel="noopener noreferrer" class="btn-gradient-cyan px-4 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1.5">
-            <span>Open Site</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-          </a>
-        </div>
-      </div>
-    </div>
+    ${deployCardHtml}
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <!-- Profile Photo Upload -->
       <div class="glass-panel rounded-3xl overflow-hidden">
         <div class="accent-top-indigo"></div>
         <div class="p-6 sm:p-8 space-y-4">
@@ -540,7 +667,6 @@ function renderOverview() {
         </div>
       </div>
 
-      <!-- Resume PDF Upload -->
       <div class="glass-panel rounded-3xl overflow-hidden">
         <div class="accent-top-emerald"></div>
         <div class="p-6 sm:p-8 space-y-4">
@@ -555,7 +681,7 @@ function renderOverview() {
               <span>Upload New PDF</span>
               <input type="file" accept="application/pdf" class="hidden" onchange="queueResumePdf(this.files[0])">
             </label>
-            <a href="${escapeHtml(sanitizeUrl(p.resumeUrl || 'Ayisha_Parveen_A_Resume.pdf', false))}" target="_blank" rel="noopener noreferrer" class="btn-ghost-grad inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold">
+            <a href="${escapeHtml(resolveAssetHref(p.resumeUrl || 'Ayisha_Parveen_A_Resume.pdf'))}" target="_blank" rel="noopener noreferrer" class="btn-ghost-grad inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold">
               <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
               <span>View Current</span>
             </a>
@@ -888,7 +1014,6 @@ function renderCurrentTab() {
   };
   container.innerHTML = (renderers[state.activeTab] || renderOverview)();
 
-  // Bind data-path inputs cleanly
   container.querySelectorAll('[data-path]').forEach(el => {
     el.addEventListener('input', () => {
       const keys = el.getAttribute('data-path').split('.');
@@ -902,15 +1027,10 @@ function renderCurrentTab() {
     });
   });
 
-  // Update active tab highlight
   document.querySelectorAll('.admin-tab').forEach(btn => {
     const active = btn.getAttribute('data-tab') === state.activeTab;
     btn.classList.toggle('active', active);
-    if (active) {
-      btn.classList.remove('text-slate-300');
-    } else {
-      btn.classList.add('text-slate-300');
-    }
+    btn.classList.toggle('text-slate-300', !active);
   });
 
   refreshIcons();
@@ -942,10 +1062,10 @@ async function importJsonBackup(file) {
     if (!parsed || typeof parsed !== 'object' || !parsed.profile) {
       throw new Error('Invalid portfolio JSON format.');
     }
-    state.data = parsed;
+    state.data = normalizePortfolioData(parsed);
     markDirty();
     renderCurrentTab();
-    showToast('Backup imported. Click Publish Live to deploy.');
+    showToast(state.token ? 'Backup imported. Click Publish Live.' : 'Backup imported. Click Save Local Draft.');
   } catch (err) {
     showToast(`Import failed: ${err.message}`, true);
   }
@@ -954,27 +1074,51 @@ async function importJsonBackup(file) {
 async function discardAndReload() {
   if (!confirm('Discard all unsaved edits and queued files?')) return;
   try {
-    await loadPortfolioData();
+    localStorage.removeItem(DRAFT_KEY);
+    await loadPortfolioData(false);
     await fetchLatestBuild();
     renderCurrentTab();
     setStatusBar('');
-    showToast('Reloaded latest data from GitHub.');
+    showToast(state.token ? 'Reloaded latest data from GitHub.' : 'Reloaded latest live portfolio data.');
   } catch (err) {
     showToast(err.message, true);
   }
 }
 
+function switchLoginMode(mode) {
+  state.loginModeTab = mode;
+  const emailForm = document.getElementById('email-login-form');
+  const tokenForm = document.getElementById('login-form');
+  const emailBtn = document.getElementById('mode-email-btn');
+  const tokenBtn = document.getElementById('mode-token-btn');
+
+  const isEmail = mode === 'email';
+  emailForm?.classList.toggle('hidden', !isEmail);
+  tokenForm?.classList.toggle('hidden', isEmail);
+  emailBtn?.classList.toggle('active', isEmail);
+  emailBtn?.classList.toggle('text-slate-300', !isEmail);
+  tokenBtn?.classList.toggle('active', !isEmail);
+  tokenBtn?.classList.toggle('text-slate-300', isEmail);
+  refreshIcons();
+}
+
 function showDashboard() {
   document.getElementById('login-view').classList.add('hidden');
   document.getElementById('dashboard-view').classList.remove('hidden');
-  document.getElementById('signed-in-user').textContent = `@${state.login}`;
+  const userLabel = state.token
+    ? `@${state.login} (Live)`
+    : `${ADMIN_CONFIG.email} (Draft)`;
+  document.getElementById('signed-in-user').textContent = userLabel;
+  updatePublishButtonLabel();
+  updateDirtyIndicator();
   renderCurrentTab();
 }
 
-function showLogin(errorMsg = '') {
+function showLogin(errorMsg = '', targetForm = 'token') {
   document.getElementById('dashboard-view').classList.add('hidden');
   document.getElementById('login-view').classList.remove('hidden');
-  const errEl = document.getElementById('login-error');
+  const errId = targetForm === 'email' ? 'email-login-error' : 'login-error';
+  const errEl = document.getElementById(errId);
   if (errEl) {
     if (errorMsg) {
       errEl.textContent = errorMsg;
@@ -988,18 +1132,24 @@ function showLogin(errorMsg = '') {
 
 function logout() {
   sessionStorage.removeItem(SESSION_KEY);
+  sessionStorage.removeItem(DEMO_SESSION_KEY);
   localStorage.removeItem(LOCAL_KEY);
   Object.values(state.pendingUploads).forEach(u => {
     if (u.previewUrl?.startsWith('blob:')) URL.revokeObjectURL(u.previewUrl);
   });
   state.token = '';
+  state.authMode = '';
   state.login = '';
   state.data = null;
   state.dataSha = null;
   state.pendingUploads = {};
   state.dirty = false;
-  document.getElementById('token-input').value = '';
-  showLogin();
+  const tokIn = document.getElementById('token-input');
+  const pwIn = document.getElementById('admin-password-input');
+  if (tokIn) tokIn.value = '';
+  if (pwIn) pwIn.value = '';
+  showLogin('', 'email');
+  showLogin('', 'token');
   showToast('Signed out.');
 }
 
@@ -1015,7 +1165,6 @@ function toggleTheme() {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
-  // Restore theme
   const savedTheme = localStorage.getItem('ayisha_portfolio_theme');
   if (savedTheme === 'light') {
     document.documentElement.classList.remove('dark');
@@ -1024,17 +1173,22 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
   refreshIcons();
 
-  // Theme toggles
   document.getElementById('login-theme-toggle')?.addEventListener('click', toggleTheme);
   document.getElementById('theme-toggle')?.addEventListener('click', toggleTheme);
 
-  // Token show/hide
+  document.getElementById('mode-email-btn')?.addEventListener('click', () => switchLoginMode('email'));
+  document.getElementById('mode-token-btn')?.addEventListener('click', () => switchLoginMode('token'));
+
+  document.getElementById('toggle-password-visibility')?.addEventListener('click', () => {
+    const input = document.getElementById('admin-password-input');
+    input.type = input.type === 'password' ? 'text' : 'password';
+  });
+
   document.getElementById('toggle-token-visibility')?.addEventListener('click', () => {
     const input = document.getElementById('token-input');
     input.type = input.type === 'password' ? 'text' : 'password';
   });
 
-  // Tab navigation
   document.querySelectorAll('.admin-tab').forEach(btn => {
     btn.addEventListener('click', () => {
       state.activeTab = btn.getAttribute('data-tab');
@@ -1042,11 +1196,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   });
 
-  // Publish & Logout
   document.getElementById('publish-btn')?.addEventListener('click', publishAllChanges);
   document.getElementById('logout-btn')?.addEventListener('click', logout);
 
-  // Warn before closing with unsaved changes
   window.addEventListener('beforeunload', (e) => {
     if (state.dirty || Object.keys(state.pendingUploads).length > 0) {
       e.preventDefault();
@@ -1054,7 +1206,29 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   });
 
-  // Login form
+  // Email & Password Login (Dummy config editable in VS Code)
+  document.getElementById('email-login-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('admin-email-input').value.trim().toLowerCase();
+    const password = document.getElementById('admin-password-input').value;
+    if (email !== ADMIN_CONFIG.email.toLowerCase() || password !== ADMIN_CONFIG.dummyPassword) {
+      showLogin('Invalid email or password. Edit ADMIN_CONFIG in admin.js to change them.', 'email');
+      return;
+    }
+    try {
+      state.authMode = 'demo';
+      state.token = '';
+      state.login = ADMIN_CONFIG.email;
+      sessionStorage.setItem(DEMO_SESSION_KEY, '1');
+      await loadPortfolioData(true);
+      showDashboard();
+      showToast('Signed in (Draft Mode). Connect GitHub to publish live.');
+    } catch (err) {
+      showLogin(err.message || 'Could not load portfolio data.', 'email');
+    }
+  });
+
+  // GitHub Token Login (Real owner-only live auth)
   document.getElementById('login-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const token = document.getElementById('token-input').value.trim();
@@ -1063,7 +1237,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!token) return;
 
     btn.disabled = true;
-    showLogin('');
+    showLogin('', 'token');
     try {
       await verifyOwnerToken(token);
       if (remember) {
@@ -1073,30 +1247,46 @@ document.addEventListener('DOMContentLoaded', async () => {
         sessionStorage.setItem(SESSION_KEY, token);
         localStorage.removeItem(LOCAL_KEY);
       }
-      await loadPortfolioData();
+      sessionStorage.removeItem(DEMO_SESSION_KEY);
+      await loadPortfolioData(false);
       await fetchLatestBuild();
       showDashboard();
       showToast(`Welcome back, @${state.login}!`);
     } catch (err) {
       state.token = '';
-      showLogin(err.message || 'Authentication failed.');
+      showLogin(err.message || 'Authentication failed.', 'token');
     } finally {
       btn.disabled = false;
     }
   });
 
-  // Auto-restore session if token already saved on this tab/browser
+  // Auto-restore active session
   const savedToken = sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(LOCAL_KEY);
   if (savedToken) {
     try {
       await verifyOwnerToken(savedToken);
-      await loadPortfolioData();
+      await loadPortfolioData(false);
       await fetchLatestBuild();
       showDashboard();
+      return;
     } catch {
       sessionStorage.removeItem(SESSION_KEY);
       localStorage.removeItem(LOCAL_KEY);
-      showLogin('Saved session expired or revoked. Please sign in again.');
+      switchLoginMode('token');
+      showLogin('Saved session expired or revoked. Please sign in again.', 'token');
+      return;
+    }
+  }
+
+  if (sessionStorage.getItem(DEMO_SESSION_KEY) === '1') {
+    try {
+      state.authMode = 'demo';
+      state.token = '';
+      state.login = ADMIN_CONFIG.email;
+      await loadPortfolioData(true);
+      showDashboard();
+    } catch {
+      sessionStorage.removeItem(DEMO_SESSION_KEY);
     }
   }
 });
