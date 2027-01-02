@@ -415,7 +415,10 @@ async function publishAllChanges() {
     showToast('Published live to GitHub Pages!');
   } catch (err) {
     console.error(err);
-    setStatusBar(`Publish failed: ${escapeHtml(err.message)}`, 'error');
+    const hint = err.status === 403
+      ? ' — Ensure your GitHub token has Contents: Read and write on ayisha-portfolio.'
+      : '';
+    setStatusBar(`Publish failed: ${escapeHtml(err.message + hint)}`, 'error');
     showToast(`Publish failed: ${err.message}`, true);
   } finally {
     state.publishing = false;
@@ -964,6 +967,8 @@ function renderContact() {
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div><label class="block text-xs font-mono text-slate-300 mb-1.5">Email Address</label><input data-path="contact.email" value="${escapeHtml(c.email)}" class="hifi-input w-full px-4 py-2.5 rounded-xl text-sm"></div>
           <div><label class="block text-xs font-mono text-slate-300 mb-1.5">Phone Number</label><input data-path="contact.phone" value="${escapeHtml(c.phone)}" class="hifi-input w-full px-4 py-2.5 rounded-xl text-sm"></div>
+          <div><label class="block text-xs font-mono text-slate-300 mb-1.5">WhatsApp Number (digits w/ country code)</label><input data-path="contact.whatsappNumber" value="${escapeHtml(c.whatsappNumber || '917092320571')}" placeholder="917092320571" class="hifi-input w-full px-4 py-2.5 rounded-xl text-sm font-mono"></div>
+          <div><label class="block text-xs font-mono text-slate-300 mb-1.5">WhatsApp Default Message</label><input data-path="contact.whatsappMessage" value="${escapeHtml(c.whatsappMessage || '')}" placeholder="Hi Ayisha, I visited your portfolio..." class="hifi-input w-full px-4 py-2.5 rounded-xl text-sm"></div>
           <div><label class="block text-xs font-mono text-slate-300 mb-1.5">GitHub URL</label><input data-path="contact.githubUrl" value="${escapeHtml(c.githubUrl)}" class="hifi-input w-full px-4 py-2.5 rounded-xl text-sm font-mono"></div>
           <div><label class="block text-xs font-mono text-slate-300 mb-1.5">GitHub Display Label</label><input data-path="contact.githubLabel" value="${escapeHtml(c.githubLabel)}" class="hifi-input w-full px-4 py-2.5 rounded-xl text-sm font-mono"></div>
           <div><label class="block text-xs font-mono text-slate-300 mb-1.5">LinkedIn URL</label><input data-path="contact.linkedinUrl" value="${escapeHtml(c.linkedinUrl)}" class="hifi-input w-full px-4 py-2.5 rounded-xl text-sm font-mono"></div>
