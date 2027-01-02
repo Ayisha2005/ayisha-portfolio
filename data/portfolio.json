@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "updatedAt": "2027-01-02T16:10:00Z",
+  "profile": {
+    "name": "Ayisha Parveen A",
+    "initials": "AP",
+    "title": "Aspiring Software Developer",
+    "degree": "B.Tech Computer Science and Business Systems",
+    "college": "Apollo Engineering College",
+    "badgeText": "Open to Internships & Full-Time Opportunities",
+    "showBadge": true,
+    "heroGreeting": "Hi, I'm",
+    "heroBio": "Final Year B.Tech Computer Science and Business Systems student at Apollo Engineering College passionate about software development and clean architecture.",
+    "typingRoles": [
+      "Aspiring Software Developer",
+      "B.Tech CSBS Final Year Student",
+      "Apollo Engineering College",
+      "Problem Solver & Programmer"
+    ],
+    "imageUrl": "profile.jpg",
+    "imageVersion": "",
+    "resumeUrl": "Ayisha_Parveen_A_Resume.pdf",
+    "resumeVersion": "",
+    "resumeButtonText": "Resume PDF",
+    "copyrightYear": "2026"
+  },
+  "about": {
+    "badge": "About Me",
+    "heading": "Driven by Learning & Problem Solving",
+    "photoCaption": "Apollo Engineering College • CSBS",
+    "overviewHeading": "Professional Overview",
+    "paragraphs": [
+      "I am a passionate Final Year B.Tech Computer Science and Business Systems student at Apollo Engineering College with a strong interest in software development, programming logic, and continuous learning.",
+      "I enjoy learning modern technologies, solving real-world problems, and building clean, user-friendly applications."
+    ],
+    "highlightText": "I am currently looking for opportunities to begin my career as a Software Developer.",
+    "cards": [
+      {
+        "title": "Final Year Student",
+        "subtitle": "Apollo Engineering College",
+        "theme": "indigo"
+      },
+      {
+        "title": "Aspiring Developer",
+        "subtitle": "Targeting Software Developer Roles",
+        "theme": "cyan"
+      },
+      {
+        "title": "Continuous Learner",
+        "subtitle": "Exploring Modern Software Tech",
+        "theme": "amber"
+      },
+      {
+        "title": "Open to Opportunities",
+        "subtitle": "Open to Internships & Full-Time Opportunities",
+        "theme": "emerald"
+      }
+    ]
+  },
+  "education": {
+    "badge": "Academic Journey",
+    "heading": "Education Timeline",
+    "items": [
+      {
+        "period": "Final Year Student",
+        "degree": "B.Tech Computer Science and Business Systems",
+        "institution": "Apollo Engineering College",
+        "icon": "graduation-cap",
+        "theme": "indigo"
+      },
+      {
+        "period": "8th to 12th",
+        "degree": "Government Girls Higher Secondary School",
+        "institution": "",
+        "icon": "school",
+        "theme": "cyan"
+      },
+      {
+        "period": "LKG to 7th",
+        "degree": "St. Mary's Matriculation Higher Secondary School",
+        "institution": "",
+        "icon": "book-open",
+        "theme": "emerald"
+      }
+    ]
+  },
+  "skills": {
+    "badge": "Skills & Competencies",
+    "heading": "Technical Skillset",
+    "categories": [
+      {
+        "title": "Programming",
+        "icon": "code-2",
+        "theme": "indigo",
+        "items": [
+          { "name": "Python", "dot": "blue" },
+          { "name": "Java", "dot": "amber" },
+          { "name": "C", "dot": "cyan" },
+          { "name": "C++", "dot": "purple" }
+        ]
+      },
+      {
+        "title": "Database",
+        "icon": "database",
+        "theme": "cyan",
+        "items": [
+          { "name": "SQL", "dot": "cyan" }
+        ]
+      },
+      {
+        "title": "Tools",
+        "icon": "wrench",
+        "theme": "amber",
+        "items": [
+          { "name": "Git", "dot": "orange" },
+          { "name": "GitHub", "dot": "purple" }
+        ]
+      },
+      {
+        "title": "Soft Skills",
+        "icon": "sparkles",
+        "theme": "emerald",
+        "items": [
+          { "name": "Typewriting", "dot": "" },
+          { "name": "Problem Solving", "dot": "" },
+          { "name": "Communication", "dot": "" },
+          { "name": "Team Collaboration", "dot": "" }
+        ]
+      }
+    ]
+  },
+  "projects": {
+    "badge": "Projects Showcase",
+    "heading": "Featured Projects",
+    "subtitle": "Real-world web applications I have built and deployed.",
+    "footerNote": "More projects coming soon as I continue learning and building real-world software applications.",
+    "items": [
+      {
+        "title": "K.M Borewells & K.M Enterprises",
+        "bannerTitle": "K.M Borewells & Enterprises",
+        "bannerSubtitle": "Sriperumbudur • C.R.I. Pumps Dealer",
+        "category": "Business Web App",
+        "status": "Live",
+        "tagline": "Borewell Drilling & Authorised C.R.I. Pumps Dealer",
+        "description": "Dual-division business website combining hydraulic borewell drilling services with an authorised C.R.I. Pumps retail dealership, built for streamlined product discovery and customer enquiries.",
+        "highlights": [
+          "Interactive borewell scope & pump HP estimator with pre-filled WhatsApp enquiry",
+          "Searchable 17-product C.R.I. catalogue with 6 category filters and spec pages",
+          "Division-switched enquiry form, embedded map, FAQ accordion, and dark/light theme"
+        ],
+        "tags": [
+          "Catalogue Search",
+          "Scope Estimator",
+          "WhatsApp Flow",
+          "Render"
+        ],
+        "liveUrl": "https://km-borewell.onrender.com/",
+        "repoUrl": "",
+        "domain": "km-borewell.onrender.com",
+        "icon": "droplets",
+        "theme": "cyan",
+        "imageUrl": ""
+      },
+      {
+        "title": "eco--mart",
+        "bannerTitle": "eco--mart",
+        "bannerSubtitle": "Recycling & Green Logistics Ecosystem",
+        "category": "Marketplace Portal",
+        "status": "Live",
+        "tagline": "Eco Marketplace & Green Logistics Platform",
+        "description": "India-focused recycling marketplace and green logistics portal designed to connect verified sellers, buyers, and third-party transport partners for recyclable materials and industrial scrap trading.",
+        "highlights": [
+          "Dedicated role-based login portals for Sellers, Buyers, Transport Partners, and Drivers",
+          "Seller/Buyer registration portal with Indian state & city selection and password toggles",
+          "EV green logistics onboarding flow, role-toggle UX, and Terms & Conditions viewer"
+        ],
+        "tags": [
+          "Role-Based Auth",
+          "Seller / Buyer",
+          "Green Logistics",
+          "Netlify"
+        ],
+        "liveUrl": "https://ecomartzz.netlify.app/register",
+        "repoUrl": "",
+        "domain": "ecomartzz.netlify.app",
+        "icon": "leaf",
+        "theme": "emerald",
+        "imageUrl": ""
+      }
+    ]
+  },
+  "certifications": {
+    "badge": "Credentials",
+    "heading": "Certifications",
+    "subtitle": "Certificates will be uploaded soon.",
+    "items": [
+      {
+        "title": "Coming Soon",
+        "subtitle": "Waiting for Certificate Upload",
+        "issuer": "",
+        "date": "",
+        "credentialUrl": "",
+        "fileUrl": "",
+        "emoji": "☁️",
+        "theme": "indigo"
+      },
+      {
+        "title": "Coming Soon",
+        "subtitle": "Waiting for Certificate Upload",
+        "issuer": "",
+        "date": "",
+        "credentialUrl": "",
+        "fileUrl": "",
+        "emoji": "📄",
+        "theme": "cyan"
+      },
+      {
+        "title": "Coming Soon",
+        "subtitle": "Waiting for Certificate Upload",
+        "issuer": "",
+        "date": "",
+        "credentialUrl": "",
+        "fileUrl": "",
+        "emoji": "🏆",
+        "theme": "emerald"
+      }
+    ]
+  },
+  "contact": {
+    "badge": "Contact & Connections",
+    "heading": "Get In Touch",
+    "email": "ayishaparveena36@gmail.com",
+    "phone": "+91 7092320571",
+    "githubUrl": "https://github.com/Ayisha2005",
+    "githubLabel": "github.com/Ayisha2005",
+    "linkedinUrl": "https://www.linkedin.com/in/ayisha-parveen-a-5539bb301",
+    "linkedinLabel": "linkedin.com/in/ayisha-parveen-a",
+    "emailjs": {
+      "serviceId": "service_gwa0w4c",
+      "templateId": "template_2b49j5e",
+      "publicKey": "0zFsSwyaOaKfKshHO"
+    }
+  }
+}
