@@ -239,6 +239,55 @@ a, button, input, textarea, select {
   box-shadow: 0 10px 24px -8px rgba(16, 185, 129, 0.75);
 }
 
+.btn-gradient-amber {
+  background: linear-gradient(135deg, #d97706 0%, #ea580c 55%, #db2777 100%);
+  color: #ffffff !important;
+  box-shadow: 0 8px 20px -8px rgba(234, 88, 12, 0.55);
+  transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-gradient-amber:hover {
+  transform: translate3d(0, -1px, 0);
+  box-shadow: 0 10px 24px -8px rgba(234, 88, 12, 0.72);
+}
+
+.banner-project-cyan {
+  background: linear-gradient(135deg, #091229 0%, #0c244e 52%, #0a3c52 100%);
+  border-bottom: 1px solid rgba(34, 211, 238, 0.22);
+}
+
+.banner-project-emerald {
+  background: linear-gradient(135deg, #071915 0%, #06322b 52%, #0b3e42 100%);
+  border-bottom: 1px solid rgba(52, 211, 153, 0.22);
+}
+
+.banner-project-indigo {
+  background: linear-gradient(135deg, #0b1029 0%, #1e1b4b 52%, #312e81 100%);
+  border-bottom: 1px solid rgba(129, 140, 248, 0.24);
+}
+
+.banner-project-amber {
+  background: linear-gradient(135deg, #1f1207 0%, #451a03 52%, #4a1230 100%);
+  border-bottom: 1px solid rgba(251, 191, 36, 0.24);
+}
+
+.cert-thumb {
+  width: 100%;
+  height: 144px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.project-cover-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+}
+
 .btn-ghost-grad {
   color: #e2e8f0;
   border: 1px solid transparent;
@@ -474,6 +523,14 @@ html:not(.dark) .keep-emerald-light {
   color: #6ee7b7 !important;
 }
 
+html:not(.dark) .keep-indigo-light {
+  color: #c7d2fe !important;
+}
+
+html:not(.dark) .keep-amber-light {
+  color: #fde68a !important;
+}
+
 html:not(.dark) .timeline-dot-ring {
   box-shadow: 0 0 0 4px #f4f7ff, 0 8px 18px -6px rgba(79, 70, 229, 0.35);
 }
@@ -497,6 +554,16 @@ html:not(.dark) .text-purple-400 {
 
 html:not(.dark) .text-amber-400 {
   color: #b45309;
+}
+
+html:not(.dark) .text-rose-300,
+html:not(.dark) .text-rose-400 {
+  color: #be123c;
+}
+
+html:not(.dark) .admin-tab:not(.active):hover {
+  background-color: rgba(99, 102, 241, 0.1);
+  color: #0f172a;
 }
 
 html:not(.dark) .mobile-nav-link {
