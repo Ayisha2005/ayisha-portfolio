@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-02T16:10:00Z",
+  "updatedAt": "2027-01-02T17:15:20.610Z",
   "profile": {
     "name": "Ayisha Parveen A",
     "initials": "AP",
@@ -93,10 +93,22 @@
         "icon": "code-2",
         "theme": "indigo",
         "items": [
-          { "name": "Python", "dot": "blue" },
-          { "name": "Java", "dot": "amber" },
-          { "name": "C", "dot": "cyan" },
-          { "name": "C++", "dot": "purple" }
+          {
+            "name": "Python",
+            "dot": "blue"
+          },
+          {
+            "name": "Java",
+            "dot": "amber"
+          },
+          {
+            "name": "C",
+            "dot": "cyan"
+          },
+          {
+            "name": "C++",
+            "dot": "purple"
+          }
         ]
       },
       {
@@ -104,7 +116,10 @@
         "icon": "database",
         "theme": "cyan",
         "items": [
-          { "name": "SQL", "dot": "cyan" }
+          {
+            "name": "SQL",
+            "dot": "cyan"
+          }
         ]
       },
       {
@@ -112,8 +127,14 @@
         "icon": "wrench",
         "theme": "amber",
         "items": [
-          { "name": "Git", "dot": "orange" },
-          { "name": "GitHub", "dot": "purple" }
+          {
+            "name": "Git",
+            "dot": "orange"
+          },
+          {
+            "name": "GitHub",
+            "dot": "purple"
+          }
         ]
       },
       {
@@ -121,10 +142,22 @@
         "icon": "sparkles",
         "theme": "emerald",
         "items": [
-          { "name": "Typewriting", "dot": "" },
-          { "name": "Problem Solving", "dot": "" },
-          { "name": "Communication", "dot": "" },
-          { "name": "Team Collaboration", "dot": "" }
+          {
+            "name": "Typewriting",
+            "dot": ""
+          },
+          {
+            "name": "Problem Solving",
+            "dot": ""
+          },
+          {
+            "name": "Communication",
+            "dot": ""
+          },
+          {
+            "name": "Team Collaboration",
+            "dot": ""
+          }
         ]
       }
     ]
@@ -195,12 +228,12 @@
     "subtitle": "Certificates will be uploaded soon.",
     "items": [
       {
-        "title": "Coming Soon",
-        "subtitle": "Waiting for Certificate Upload",
-        "issuer": "",
-        "date": "",
+        "title": "Software & AI Full Stack Development",
+        "subtitle": "INTERNSHIP",
+        "issuer": "QBITIO TECHNOLOGIES",
+        "date": "Sep 2026",
         "credentialUrl": "",
-        "fileUrl": "",
+        "fileUrl": "assets/certificates/software-ai-full-stack-development-1798910115071.jpg",
         "emoji": "☁️",
         "theme": "indigo"
       },
