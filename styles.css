@@ -405,6 +405,28 @@ a, button, input, textarea, select {
   background: linear-gradient(180deg, rgba(7, 10, 22, 0.94) 0%, #04060d 100%);
 }
 
+/* Floating WhatsApp Connect Button (GPU transform only, no continuous anim) */
+.whatsapp-fab {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 45;
+  background: linear-gradient(135deg, #16a34a 0%, #10b981 55%, #059669 100%);
+  color: #ffffff !important;
+  box-shadow: 0 10px 26px -8px rgba(16, 185, 129, 0.65);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  will-change: transform;
+}
+
+.whatsapp-fab:hover {
+  transform: translate3d(0, -2px, 0);
+  box-shadow: 0 14px 30px -8px rgba(16, 185, 129, 0.8);
+}
+
+.whatsapp-pill-btn:hover {
+  color: #25d366;
+}
+
 /* ============================================
    CUSTOM SCROLLBAR
    ============================================ */
